@@ -1,0 +1,354 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "sourceUrls": [
+      "https://www.cloudflare.com/",
+      "https://www.cloudflare.com/plans/",
+      "https://www.cloudflare.com/solutions/",
+      "https://www.cloudflare.com/products/"
+    ],
+    "auditedAt": "2026-12-22",
+    "method": "Live Google Chrome (headless=new) via Chrome DevTools Protocol (CSS.getStyleSheetText across 24 author stylesheets, Runtime.evaluate getComputedStyle, Element.prototype.animate WAAPI hook, window.IntersectionObserver hook, document.getAnimations(), and live pointer/scroll/media-emulation interactions).",
+    "viewportsTested": {
+      "desktop": { "width": 1440, "height": 900, "dpr": 1 },
+      "tablet": { "width": 1024, "height": 768, "dpr": 1 },
+      "mobile": { "width": 390, "height": 844, "dpr": 2 }
+    },
+    "stackDetected": {
+      "framework": "Astro (hydrated React islands via <astro-island>)",
+      "css": "Tailwind CSS v4 + Cloudflare Kumo tokens + scoped Astro/CSS Modules",
+      "motionEngines": [
+        "CSS Transitions & @keyframes (primary UI layer)",
+        "CSS Scroll-Driven Animations (animation-timeline: --footer-progress)",
+        "Motion / Framer Motion (motion/react: useMotionValue, useTransform, useReducedMotion, WAAPI Element.prototype.animate)",
+        "NumberFlow (<number-flow-react> with WAAPI linear() spring curve)",
+        "Vaul / Radix-style Drawer & Sheet primitives (data-vaul-drawer, data-state=open/closed)",
+        "WebGL / Canvas 2D (Region: Earth globe, ambient dot/glow shaders)"
+      ],
+      "absentLibraries": ["GSAP", "Lottie", "Rive", "Three.js", "AOS", "Swiper", "Slick", "Splide", "Embla"]
+    }
+  },
+  "easings": {
+    "signatureExpoOut": {
+      "value": "cubic-bezier(0.19, 1, 0.22, 1)",
+      "source": "extracted_css",
+      "evidence": "Global utility override `.ease-out{transition-timing-function:cubic-bezier(.19,1,.22,1)!important}`; measured on 144 live homepage DOM elements (dominant easing).",
+      "role": "Primary UI transition easing: color/border/opacity fades, nav pill highlight, tab label colors, ambient canvas/SVG fades."
+    },
+    "standardSwift": {
+      "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "source": "extracted_css",
+      "evidence": "Root token `--default-transition-timing-function: cubic-bezier(.4, 0, .2, 1)` and `--ease-in-out`; measured on 44 live homepage DOM elements.",
+      "role": "Default Tailwind v4 transitions, accordion chevron rotation, filter/chip toggles, band-dot-pulse loop."
+    },
+    "sheetGlide": {
+      "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "source": "extracted_css",
+      "evidence": "16 stylesheet occurrences (Vaul drawers `[data-vaul-drawer]`, gliding tab `clip-path` pill indicator, exiting popover transforms, collapsible footer grid-rows).",
+      "role": "Signature spatial glide: gliding active pill clip-path (350ms), mobile sheet/drawer slide (500ms), directional micro-slides."
+    },
+    "tactileQuadOut": {
+      "value": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "source": "extracted_css",
+      "evidence": "Measured on primary/secondary CTA buttons (`transition-[scale,translate] duration-[0.16s]`), locale trigger background/color (`0.16s`), button `::after` press persistence (`0.6s delay 0.1s`), `success-ring-burst` (`0.65s`).",
+      "role": "Tactile press/scale micro-interactions and surface press-release dissipation."
+    },
+    "tactileQuadIn": {
+      "value": "cubic-bezier(0.55, 0.085, 0.68, 0.53)",
+      "source": "extracted_css",
+      "evidence": "CTA button `::before` hover scrim overlay (`before:transition-opacity before:duration-[0.16s]`).",
+      "role": "Subtle hover scrim opacity ramp on pill buttons."
+    },
+    "quintOut": {
+      "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "source": "extracted_css",
+      "evidence": "Extracted in stylesheets (6 occurrences) and live DOM transitions (`0.3s` width/transform/color & `0.9s` opacity/transform, `0.5s` header transform).",
+      "role": "Longer structural reveals and multi-property layout/transform transitions."
+    },
+    "decelerateOut": {
+      "value": "cubic-bezier(0, 0, 0.2, 1)",
+      "source": "extracted_css",
+      "evidence": "Root token `--ease-out: cubic-bezier(0, 0, .2, 1)`; measured on 17 live DOM elements and solution card color transitions (`0.2s`).",
+      "role": "Standard decelerating entry transitions."
+    },
+    "expoSteep": {
+      "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "source": "extracted_css",
+      "evidence": "Extracted in Tailwind `--tw-ease` utilities (4 stylesheet occurrences).",
+      "role": "Snappy modal/panel entrance deceleration."
+    },
+    "springBackOut": {
+      "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "source": "extracted_css",
+      "evidence": "8 stylesheet occurrences: `.animate-toast-bump` (`0.4s`), `.animate-clipboard-toast-bump` (`0.35s`), `.animate-success-check-pop` (`0.55s`).",
+      "role": "Strictly reserved for celebratory micro-confirmations (toast bump, copy check pop); never used on structural layout."
+    },
+    "springSubtle": {
+      "value": "cubic-bezier(0.34, 1.2, 0.64, 1)",
+      "source": "extracted_css",
+      "evidence": "6 stylesheet occurrences in scoped interactive UI controls.",
+      "role": "Gentle overshoot for small badge/icon state pops."
+    },
+    "morphEase": {
+      "value": "cubic-bezier(0.2, 0.9, 0.3, 1)",
+      "source": "extracted_css",
+      "evidence": "Root custom property `--registrar-morph-easing: cubic-bezier(.2, .9, .3, 1)`.",
+      "role": "View-transition and search morph entrances."
+    },
+    "numberFlowSpringLinear": {
+      "value": "linear(0,.005,.019,.039,.066,.096,.129,.165,.202,.24,.278,.316,.354,.39,.426,.461,.494,.526,.557,.586,.614,.64,.665,.689,.711,.731,.751,.769,.786,.802,.817,.831,.844,.856,.867,.877,.887,.896,.904,.912,.919,.925,.931,.937,.942,.947,.951,.955,.959,.962,.965,.968,.971,.973,.976,.978,.98,.981,.983,.984,.986,.987,.988,.989,.99,.991,.992,.992,.993,.994,.994,.995,.995,.996,.996,.9963,.9967,.9969,.9972,.9975,.9977,.9979,.9981,.9982,.9984,.9985,.9987,.9988,.9989,1)",
+      "source": "extracted_waapi",
+      "evidence": "Captured from live `<number-flow-react>` WAAPI calls (`900ms`, `composite: accumulate`).",
+      "role": "Critically damped odometer digit roll (zero overshoot)."
+    }
+  },
+  "durations": {
+    "microSnap": {
+      "ms": 100,
+      "css": "0.1s",
+      "source": "extracted_css",
+      "evidence": "`--default-transition-duration: .1s`; 14 homepage elements, `/plans/` chip tabs & Expand-all links, mega-menu outer shell WAAPI fade (`100ms`)."
+    },
+    "stickyPillReveal": {
+      "ms": 120,
+      "css": "0.12s",
+      "source": "observed_live",
+      "evidence": "Floating sticky header `Start building` CTA reveal (`transform, opacity 0.12s ease-out`) triggered on scroll."
+    },
+    "fastCrossfade": {
+      "ms": 150,
+      "css": "0.15s",
+      "source": "extracted_waapi",
+      "evidence": "Mega-menu panel crossfade (`150ms ease-out`), header nav link fade on scroll (`0.15s ease-out`), search snippet `--search-snippet-transition-fast: 150ms ease`, `canvas-fade-in` utility (`0.15s`)."
+    },
+    "tactilePress": {
+      "ms": 160,
+      "css": "0.16s",
+      "source": "extracted_css",
+      "evidence": "Primary/secondary CTA buttons (`scale, translate` and `::before` scrim `0.16s`), locale selector button (`background-color, color 0.16s`)."
+    },
+    "tabContentCrossfade": {
+      "ms": 180,
+      "css": "0.18s",
+      "source": "extracted_waapi",
+      "evidence": "Tab panel swap WAAPI (`opacity 1->0` & `0->1`, `180ms ease-out`), mobile nav dialog entrance (`180ms ease-out`)."
+    },
+    "standardUi": {
+      "ms": 200,
+      "css": "0.2s",
+      "source": "extracted_css",
+      "evidence": "Dominant duration across 146 homepage elements: link/card colors & borders, `_link-arrow` underline + icon slide, `.t-icon-swap` (`--icon-swap-dur: .2s`), mega-menu scrim (`200ms`), accordion chevron rotation (`200ms`), CSS grid accordion (`grid-template-rows 0.2s ease`)."
+    },
+    "mediumState": {
+      "ms": 300,
+      "css": "0.3s",
+      "source": "extracted_css",
+      "evidence": "Nav pill highlight opacity (`0.3s cubic-bezier(0.19,1,0.22,1)`), gliding tab button text color (`0.3s`), `--search-snippet-transition-slow: 300ms ease`."
+    },
+    "glidingPill": {
+      "ms": 350,
+      "css": "0.35s",
+      "source": "observed_live",
+      "evidence": "Active pill tab `clip-path: inset(...)` and tablist `width` transition (`350ms cubic-bezier(0.32, 0.72, 0, 1)`)."
+    },
+    "choreographedReveal": {
+      "ms": 400,
+      "css": "0.4s",
+      "source": "extracted_waapi",
+      "evidence": "Customer story staggered element reveals (`opacity 0->1, 400ms ease-out`), rotating headline blur-swap (`filter: blur(0px)->blur(4px), 400ms cubic-bezier(0.25,0.1,0.25,1)`)."
+    },
+    "drawerSheet": {
+      "ms": 500,
+      "css": "0.5s",
+      "source": "extracted_css",
+      "evidence": "Hero video opacity fade (`0.5s cubic-bezier(0.19,1,0.22,1)`), Vaul drawer/overlay slide (`0.5s cubic-bezier(0.32,0.72,0,1)`)."
+    },
+    "pressDissipation": {
+      "ms": 600,
+      "css": "0.6s",
+      "source": "extracted_css",
+      "evidence": "Button `::after` active border flash decay (`delay 0.1s, duration 0.6s cubic-bezier(0.25,0.46,0.45,0.94)`)."
+    },
+    "numberRoll": {
+      "ms": 900,
+      "css": "0.9s",
+      "source": "extracted_waapi",
+      "evidence": "`<number-flow-react>` odometer digit roll (`900ms` spring `linear()`)."
+    },
+    "canvasReveal": {
+      "ms": 1000,
+      "css": "1s",
+      "source": "extracted_waapi",
+      "evidence": "WebGL/Canvas (`Region: Earth` and ambient section visuals) `canvas-fade-in` (`1000ms ease-out`, `delay: 200ms`)."
+    },
+    "ambientSurfaceFade": {
+      "ms": 2000,
+      "css": "2s",
+      "source": "extracted_css",
+      "evidence": "26 homepage decorative grid/SVG glow elements (`opacity 2s cubic-bezier(0.19,1,0.22,1)`, 8 with `delay: 0.1s`)."
+    }
+  },
+  "staggers": {
+    "customerStoryElements": {
+      "intervalMs": 33,
+      "sequenceMs": [0, 50, 83, 116],
+      "source": "extracted_waapi",
+      "evidence": "Measured on Intercom customer switch: container `0ms` (`200ms` dur), logo graphic `50ms` (`400ms` dur), quote copy `83ms` (`400ms` dur), author attribution `116ms` (`400ms` dur)."
+    },
+    "agentDotMatrix3x3": {
+      "intervalMs": 250,
+      "sequenceMs": [0, 250, 500],
+      "source": "extracted_waapi",
+      "evidence": "3x3 agent loading grid (`animate-background-pulse`, `2000ms` infinite): center dot `0ms`, cardinal edges `250ms`, corners `500ms` (radial ripple)."
+    },
+    "bandDotWave": {
+      "intervalMs": 31,
+      "cycleMs": 2200,
+      "source": "extracted_waapi",
+      "evidence": "204 SVG circles (`band-dot-pulse`, `2200ms cubic-bezier(0.4,0,0.2,1) infinite both`), staggered ~31–32ms per column step (`798ms, 767ms, 735ms, 704ms, ...`)."
+    }
+  },
+  "componentPatterns": {
+    "heroEntrance": {
+      "source": "observed_live",
+      "textContentAnimated": false,
+      "notes": "H1, subtitle, and primary CTA render immediately at `opacity: 1; transform: none` at DOMContentLoaded for zero LCP penalty. Ambient hero visuals fade in smoothly (`video: opacity 0->1 over 500ms cubic-bezier(0.19,1,0.22,1)`; decorative dot/glow SVGs: `opacity over 2000ms cubic-bezier(0.19,1,0.22,1)`)."
+    },
+    "stickyHeaderMorph": {
+      "source": "observed_live",
+      "navLinksFade": { "property": "opacity", "durationMs": 150, "easing": "ease-out" },
+      "stickyCtaReveal": { "properties": ["transform", "opacity"], "durationMs": 120, "easing": "ease-out" }
+    },
+    "megaMenu": {
+      "source": "extracted_waapi",
+      "trigger": "Hover / pointerenter on desktop (`Products`, `Solutions`, `Resources`); click navigates to href.",
+      "backdropScrim": { "keyframes": { "opacity": [0, 1] }, "durationMs": 200, "easing": "ease-out" },
+      "panelShell": { "origin": "top", "keyframes": { "opacity": [0, 1] }, "durationMs": 100, "easing": "ease-out" },
+      "panelContent": { "keyframes": { "opacity": [0, 1] }, "durationMs": 150, "easing": "ease-out" },
+      "crossPanelSwitch": { "outgoingOpacity": [1, 0], "incomingOpacity": [0, 1], "durationMs": 150, "easing": "ease-out" },
+      "navActivePill": { "property": "opacity", "durationMs": 300, "easing": "cubic-bezier(0.19, 1, 0.22, 1)" },
+      "inactiveNavLinksDim": { "property": "filter", "durationMs": 200, "easing": "cubic-bezier(0.19, 1, 0.22, 1)" }
+    },
+    "buttonsAndCtas": {
+      "source": "extracted_css",
+      "tactileTransform": { "properties": ["scale", "translate"], "durationMs": 160, "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)" },
+      "activePress": { "scale": 0.98, "translateY": "1px", "wideCardScale": 0.99 },
+      "hoverScrimBefore": { "property": "opacity", "rest": 0, "hoverPrimary": 0.26, "hoverSecondary": 0.08, "durationMs": 160, "easing": "cubic-bezier(0.55, 0.085, 0.68, 0.53)" },
+      "activeBorderFlashAfter": { "property": "opacity", "active": 1, "activeTransition": "none", "releaseDelayMs": 100, "releaseDurationMs": 600, "releaseEasing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)" },
+      "focusVisible": { "ringWidth": "3px", "matchesHoverBeforeOpacity": true }
+    },
+    "linkArrow": {
+      "source": "extracted_js",
+      "module": "/_astro/_link-arrow.CXUv677_.js",
+      "underlineExtension": { "restWidth": "100%", "hoverWidth": "calc(100% + 1.25rem)", "durationMs": 200, "easing": "cubic-bezier(0.19, 1, 0.22, 1)" },
+      "arrowReveal": { "restTransform": "translateX(-12px)", "restOpacity": 0, "hoverTransform": "translateX(0px)", "hoverOpacity": 1, "durationMs": 200, "easing": "cubic-bezier(0.19, 1, 0.22, 1)" },
+      "additionalArrowUtilities": { "nudgeRightSm": "2px", "nudgeRightMd": "4px", "nudgeDiagonalUpRight": "translate(4px, -4px)" }
+    },
+    "glidingPillTabs": {
+      "source": "observed_live",
+      "indicatorTechnique": "Duplicated aria-hidden overlay masked via GPU-composited `clip-path: inset(0 calc(100% - right) 0 left round 9999px)`",
+      "indicatorDurationMs": 350,
+      "indicatorEasing": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "tabLabelColorTransition": { "durationMs": 300, "easing": "cubic-bezier(0.19, 1, 0.22, 1)" },
+      "panelCrossfade": { "keyframes": { "opacity": [0, 1] }, "durationMs": 180, "easing": "ease-out", "gridOverlap": "col-start-1 row-start-1" }
+    },
+    "accordionsAndCollapsibles": {
+      "source": "extracted_css",
+      "plansChevron": { "property": "transform/rotate", "from": "0deg", "to": "180deg", "durationMs": 200, "easing": "cubic-bezier(0.4, 0, 0.2, 1)" },
+      "cssGridRowPattern": { "from": "grid-template-rows: 0fr", "to": "grid-template-rows: 1fr", "transition": "grid-template-rows 0.2s ease, opacity 0.15s ease" },
+      "variableHeightPattern": { "property": "height", "token": "var(--collapsible-panel-height)" }
+    },
+    "marqueesAndTickers": {
+      "rAfInfiniteSlider": {
+        "source": "extracted_js",
+        "module": "/_astro/_infinite-slider.Ccg8W9AS.js",
+        "engine": "motion/react useMotionValue + requestAnimationFrame (transform translateX)",
+        "defaultSpeedPxPerSec": 100,
+        "measuredBottomTickerPxPerSec": 48.8,
+        "wheelMomentumGain": 1.4,
+        "wheelMomentumClampPxPerSec": 2200,
+        "wheelDampingRatePerSec": 3.2,
+        "dtClampSec": 0.05,
+        "pauseOnHover": "Configurable via `speedOnHover` prop (`onHoverStart`/`onHoverEnd`); omitted on homepage bottom ticker (remains ~50 px/s on hover).",
+        "offscreenPause": "Controlled via `active` boolean driven by IntersectionObserver (`threshold: 0`)."
+      },
+      "cssInfiniteScrollTracks": {
+        "source": "extracted_css",
+        "keyframes": "infinite-scroll: translate(0) -> translate(-50%)",
+        "baseClassDurationSec": 20,
+        "measuredHomepageDurationsSec": [40, 80],
+        "measuredVelocityPxPerSec": 7.5,
+        "easing": "linear"
+      }
+    },
+    "scrollRevealsAndScrollDriven": {
+      "intersectionObservers": {
+        "source": "observed_live",
+        "inViewPlaybackThreshold": 0,
+        "inViewRootMargin": "0px",
+        "islandHydrationRootMargins": ["100px", "200px", "250px", "400px"],
+        "replayPolicy": "once (elements remain visible after scrolling back to top; verified 0 reverted out of revealed targets)"
+      },
+      "cssScrollDrivenFooter": {
+        "source": "extracted_css",
+        "keyframes": "footerCfWordmarkSlide: translate(0) -> translate(56px)",
+        "timeline": "animation-timeline: --footer-progress",
+        "range": "animation-range: entry 92% entry 100%",
+        "easing": "linear",
+        "fillMode": "both"
+      }
+    },
+    "iconMorphSwap": {
+      "source": "extracted_css",
+      "className": ".t-icon-swap",
+      "durationMs": 200,
+      "easing": "ease-in-out",
+      "blur": "2px",
+      "startScale": 0.25,
+      "layout": "display: inline-grid; grid-area: 1/1 (zero layout shift)"
+    },
+    "ambientAndDiagramMotion": {
+      "waveformScroll": { "keyframes": "translate(0) -> translate(-1192px)", "durationMs": 20000, "easing": "linear", "iterations": "infinite" },
+      "rotatingTextNoiseDrift": { "keyframes": "translate(-50%) -> translate(0)", "durationMs": 2000, "easing": "linear", "iterations": "infinite" },
+      "rotatingTextBlurSwap": { "keyframes": { "filter": ["blur(0px)", "blur(4px)"] }, "durationMs": 400, "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)" },
+      "bandDotPulse": { "keyframes": "opacity 0.28->0.9->0.28 + subpixel translate", "durationMs": 2200, "easing": "cubic-bezier(0.4, 0, 0.2, 1)", "count": 204 },
+      "backgroundPulse3x3": { "keyframes": "opacity 1->0.3->1 + translate3d", "durationMs": 2000, "staggerMs": 250 },
+      "canvasFadeIn": { "keyframes": "opacity 0->1", "durationMs": 1000, "delayMs": 200, "easing": "ease-out" }
+    },
+    "mobileDrawer": {
+      "source": "observed_live",
+      "viewport": "390x844",
+      "dialogEntranceWaapi": { "durationMs": 180, "easing": "ease-out" },
+      "vaulDrawerCss": { "durationMs": 500, "easing": "cubic-bezier(0.32, 0.72, 0, 1)", "keyframes": ["slideFromBottom", "slideFromRight", "fadeIn"] },
+      "menuIconSwap": ".t-icon-swap (200ms ease-in-out, scale 0.25->1, blur 2px->0)"
+    }
+  },
+  "reducedMotion": {
+    "cssBlocksCount": 14,
+    "jsHook": "/_astro/use-reduced-motion.CIlg_-Qh.js",
+    "liveVerification": {
+      "activeAnimationsNormal": 233,
+      "activeAnimationsReduced": 14,
+      "reductionPercent": 94.0,
+      "disabledUnderReduce": [
+        "band-dot-pulse (204 -> 0)",
+        "background-pulse (9 -> 0)",
+        "footerCfWordmarkSlide (2 -> 0)",
+        "loading-dot-2 / loading-dot-3 (2 -> 0)",
+        "cursor-blink (1 -> 0)",
+        "t-icon-swap transitions",
+        "view-transition groups (0s)",
+        "portal-scrim backdrop-filter",
+        "success-ring-burst / check-pop / toast-bump"
+      ],
+      "stillRunningUnderReduceOnLiveSite": [
+        "infinite-scroll (6 CSS tracks)",
+        "rotating-text-noise-drift (2)",
+        "waveform-scroll (1)",
+        "marquee (1)",
+        "spin (1)"
+      ],
+      "auditGapRecommendation": "Our downstream skill MUST close this gap by also pausing `infinite-scroll`, `marquee`, `waveform-scroll`, and noise-drift animations under `@media (prefers-reduced-motion: reduce)`."
+    }
+  }
+}

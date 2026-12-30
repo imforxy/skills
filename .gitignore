@@ -1,0 +1,47 @@
+# OS artifacts
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Node / JavaScript
+node_modules/
+.npm/
+.pnpm-store/
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Temporary & scratch files
+*.tmp
+*.bak
+tmp/
+scratch/

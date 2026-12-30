@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian — Deterministic Build &amp; Preview Infrastructure</title>
+  <meta name="description" content="Standalone showcase demonstrating the cloudflare-motion-spacing skill on a neutral, non-Cloudflare brand palette.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M5 17L10 7L14 13L19 6' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/cloudflare-motion-spacing.css">
+  <script>
+    // Enable progressive one-shot scroll reveal only when JS is active
+    document.documentElement.classList.add('cf-js-ready');
+  </script>
+  <style>
+    /* ======================================================================
+       MERIDIAN BRAND THEME OVERRIDES (Proves 100% Brand-Color Agnosticism)
+       Default: Architectural Slate + Electric Cobalt + Emerald Telemetry
+       Zero Cloudflare orange, zero Cloudflare branding.
+       ====================================================================== */
+    :root,
+    [data-theme="light"] {
+      --cf-bg: #f8fafc;
+      --cf-surface: #ffffff;
+      --cf-surface-subtle: #f1f5f9;
+      --cf-surface-elevated: #ffffff;
+      --cf-ink: #0f172a;
+      --cf-ink-muted: #475569;
+      --cf-border: #e2e8f0;
+      --cf-border-strong: #cbd5e1;
+      --cf-accent: #1d4ed8;
+      --cf-accent-hover: #1e40af;
+      --cf-accent-ink: #ffffff;
+      --cf-accent-soft: #eff6ff;
+      --cf-hero-bg: #0b1220;
+      --cf-hero-ink: #f8fafc;
+      --cf-hero-muted: #cbd5e1;
+      --cf-hero-border: rgba(148, 163, 184, 0.22);
+      --cf-ring: rgba(29, 78, 216, 0.45);
+      --cf-scrim: rgba(15, 23, 42, 0.3);
+      --cf-dot-color: rgba(15, 23, 42, 0.11);
+      --brand-emerald: #059669;
+      --brand-emerald-soft: rgba(5, 150, 105, 0.12);
+    }
+
+    [data-theme="paper"] {
+      --cf-bg: #f7f6f2;
+      --cf-surface: #fdfcf9;
+      --cf-surface-subtle: #eeece4;
+      --cf-surface-elevated: #fdfcf9;
+      --cf-ink: #18181b;
+      --cf-ink-muted: #52525b;
+      --cf-border: #e4e1d8;
+      --cf-border-strong: #cfc9bc;
+      --cf-accent: #0f766e;
+      --cf-accent-hover: #115e59;
+      --cf-accent-ink: #ffffff;
+      --cf-accent-soft: #f0fdfa;
+      --cf-hero-bg: #132a27;
+      --cf-hero-ink: #f8fafc;
+      --cf-hero-muted: #cbd5e1;
+      --cf-hero-border: rgba(255, 255, 255, 0.16);
+      --cf-ring: rgba(15, 118, 110, 0.45);
+      --cf-dot-color: rgba(24, 24, 27, 0.1);
+      --brand-emerald: #0d9488;
+      --brand-emerald-soft: rgba(13, 148, 136, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --cf-bg: #090d16;
+      --cf-surface: #111827;
+      --cf-surface-subtle: #1e293b;
+      --cf-surface-elevated: #111827;
+      --cf-ink: #f8fafc;
+      --cf-ink-muted: #94a3b8;
+      --cf-border: #1e293b;
+      --cf-border-strong: #334155;
+      --cf-accent: #38bdf8;
+      --cf-accent-hover: #0ea5e9;
+      --cf-accent-ink: #090d16;
+      --cf-accent-soft: rgba(56, 189, 248, 0.12);
+      --cf-hero-bg: #0f172a;
+      --cf-hero-ink: #f8fafc;
+      --cf-hero-muted: #cbd5e1;
+      --cf-hero-border: rgba(148, 163, 184, 0.2);
+      --cf-ring: rgba(56, 189, 248, 0.5);
+      --cf-scrim: rgba(2, 6, 23, 0.62);
+      --cf-dot-color: rgba(148, 163, 184, 0.14);
+      --brand-emerald: #34d399;
+      --brand-emerald-soft: rgba(52, 211, 153, 0.14);
+    }
+
+    /* Demo-specific layout & micro visual styling built on --cf-* tokens */
+    .skip-link {
+      position: absolute;
+      inset-inline-start: -9999px;
+      top: 8px;
+      z-index: 100;
+      padding: 8px 16px;
+      border-radius: var(--cf-radius-pill);
+      background: var(--cf-accent);
+      color: var(--cf-accent-ink);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      inset-inline-start: 16px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--cf-space-2);
+      color: var(--cf-ink);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: var(--cf-tracking-display);
+      text-decoration: none;
+    }
+
+    .brand-mark__badge {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--cf-radius-md);
+      background: var(--cf-accent);
+      color: var(--cf-accent-ink);
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+
+    @media (min-width: 48rem) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .desktop-utility-only {
+      display: none;
+    }
+
+    @media (min-width: 48rem) {
+      .desktop-utility-only {
+        display: inline-flex;
+      }
+    }
+
+    /* Mobile Full-Screen Navigation Drawer (180ms dialog / 500ms slide) */
+    .mobile-drawer {
+      position: fixed;
+      inset: var(--cf-nav-h-collapsed) 0 0 0;
+      z-index: 48;
+      background: var(--cf-surface);
+      padding: var(--cf-space-6) var(--cf-space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-6);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity var(--cf-dur-swap) var(--cf-ease-out),
+                  visibility var(--cf-dur-swap) var(--cf-ease-out);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mobile-drawer {
+        transform: translateY(12px);
+        transition: opacity var(--cf-dur-swap) var(--cf-ease-out),
+                    transform var(--cf-dur-swap) var(--cf-ease-out),
+                    visibility var(--cf-dur-swap) var(--cf-ease-out);
+      }
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--cf-border);
+    }
+
+    .mobile-drawer__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--cf-space-4) 0;
+      border-bottom: 1px solid var(--cf-border);
+      color: var(--cf-ink);
+      font-size: 1.125rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    /* Mega-Menu 3-Col Content Grid */
+    .megamenu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--cf-space-8);
+    }
+
+    .megamenu-col__title {
+      margin: 0 0 var(--cf-space-3);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cf-ink-muted);
+      font-family: var(--cf-font-mono);
+    }
+
+    .megamenu-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-1);
+      padding: var(--cf-space-2-5) var(--cf-space-3);
+      margin-inline: calc(var(--cf-space-3) * -1);
+      border-radius: var(--cf-radius-md);
+      text-decoration: none;
+      color: var(--cf-ink);
+      transition: background-color var(--cf-dur-ui) var(--cf-ease-out);
+    }
+
+    .megamenu-item:hover,
+    .megamenu-item:focus-visible {
+      background: var(--cf-surface-subtle);
+      outline: none;
+    }
+
+    .megamenu-item__name {
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .megamenu-item__desc {
+      font-size: 0.8125rem;
+      color: var(--cf-ink-muted);
+      line-height: 1.3;
+    }
+
+    /* Hero Ambient Dot-Matrix & Live Telemetry Strip */
+    .hero-ambient-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.22), transparent 46%),
+        radial-gradient(circle at 18% 88%, rgba(5, 150, 105, 0.16), transparent 44%),
+        radial-gradient(rgba(248, 250, 252, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-ambient-grid {
+        animation: cf-hero-ambient var(--cf-dur-ambient) var(--cf-ease-out) both;
+      }
+      @keyframes cf-hero-ambient {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    }
+
+    .hero-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--cf-space-2);
+      width: max-content;
+      max-width: 100%;
+      padding: var(--cf-space-1-5) var(--cf-space-3);
+      border-radius: var(--cf-radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--cf-hero-ink);
+      font-family: var(--cf-font-mono);
+      font-size: 0.8125rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #34d399;
+      flex-shrink: 0;
+    }
+
+    .hero-copy-muted {
+      color: var(--cf-hero-muted);
+    }
+
+    /* Architectural Section Frame Header + Module Alignment */
+    .section-band {
+      width: 100%;
+    }
+
+    .hairline-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--cf-radius-md);
+      background: var(--cf-accent-soft);
+      color: var(--cf-accent);
+      display: inline-grid;
+      place-items: center;
+      margin-block-end: var(--cf-space-1);
+    }
+
+    .hairline-cell__body {
+      color: var(--cf-ink-muted);
+      margin-block-end: var(--cf-space-4);
+    }
+
+    /* Marquee Header & Logo Chips */
+    .marquee-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--cf-space-4);
+      margin-block-end: var(--cf-space-4);
+    }
+
+    .logo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--cf-space-2);
+      padding: var(--cf-space-2-5) var(--cf-space-4);
+      border-radius: var(--cf-radius-sm);
+      border: 1px solid var(--cf-border);
+      background: var(--cf-surface);
+      color: var(--cf-ink);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      letter-spacing: var(--cf-tracking-display);
+      white-space: nowrap;
+    }
+
+    /* Customer Story Switcher (33ms stagger: 0 / 50 / 83 / 116ms) */
+    .story-shell {
+      border: 1px solid var(--cf-border);
+      background: var(--cf-surface);
+    }
+
+    .story-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-bottom: 1px solid var(--cf-border);
+    }
+
+    @media (min-width: 48rem) {
+      .story-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .story-tab {
+      height: 64px;
+      padding: var(--cf-space-4) var(--cf-space-3);
+      border: 0;
+      border-right: 1px solid var(--cf-border);
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--cf-ink-muted);
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color var(--cf-dur-ui) var(--cf-ease-out),
+                  border-color var(--cf-dur-ui) var(--cf-ease-out),
+                  background-color var(--cf-dur-ui) var(--cf-ease-out);
+    }
+
+    .story-tab:last-child {
+      border-right: 0;
+    }
+
+    .story-tab[aria-selected="true"] {
+      color: var(--cf-ink);
+      border-bottom-color: var(--cf-accent);
+      background: var(--cf-surface-subtle);
+    }
+
+    .story-tab:focus-visible {
+      outline: 3px solid var(--cf-ring);
+      outline-offset: -3px;
+    }
+
+    .story-body {
+      padding: var(--cf-space-6);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--cf-space-6);
+      align-items: center;
+    }
+
+    @media (min-width: 48rem) {
+      .story-body {
+        padding: var(--cf-space-10);
+        grid-template-columns: 1fr 1.6fr;
+        gap: var(--cf-space-12); /* 48px homepage testimonial gap */
+      }
+    }
+
+    .story-metric-box {
+      padding: var(--cf-space-6);
+      border: 1px dashed var(--cf-border-strong);
+      border-radius: var(--cf-radius-sm);
+      background: var(--cf-bg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-1);
+    }
+
+    .story-metric-val {
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: var(--cf-tracking-display);
+      font-weight: 500;
+      color: var(--cf-accent);
+    }
+
+    .story-copy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-5); /* 20px measured testimonial copy stack */
+    }
+
+    /* Responsive Tabs: 50px Floating Pill Desktop -> 44px Dropdown Pill Mobile */
+    .tabs-desktop-wrap {
+      display: none;
+    }
+
+    .tabs-mobile-wrap {
+      display: block;
+      width: 100%;
+    }
+
+    .tabs-mobile-select {
+      width: 100%;
+      height: 44px;
+      padding: var(--cf-space-1-5) var(--cf-space-5);
+      border-radius: var(--cf-radius-pill);
+      border: 1px solid var(--cf-border-strong);
+      background: var(--cf-surface);
+      color: var(--cf-ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    @media (min-width: 48rem) {
+      .tabs-desktop-wrap {
+        display: inline-flex;
+      }
+      .tabs-mobile-wrap {
+        display: none;
+      }
+    }
+
+    /* Split Feature + Diagram Panel inside Gliding Tab Showcase */
+    .split-panel {
+      margin-block-start: var(--cf-space-8);
+      border: 1px solid var(--cf-border);
+      background: var(--cf-surface);
+      padding: var(--cf-space-6); /* 24px mobile */
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--cf-space-8); /* 32px */
+      align-items: center;
+    }
+
+    @media (min-width: 48rem) {
+      .split-panel {
+        padding: var(--cf-space-10); /* 40px desktop */
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .split-panel__copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-4);
+    }
+
+    .quota-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--cf-space-2); /* 8px */
+    }
+
+    .quota-card {
+      padding: var(--cf-space-4); /* 16px */
+      border: 1px dashed var(--cf-border-strong);
+      border-radius: var(--cf-radius-sm); /* 4px */
+      background: var(--cf-bg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-1); /* 4px */
+    }
+
+    .quota-card--wide {
+      grid-column: span 2;
+    }
+
+    .quota-card__val {
+      font-family: var(--cf-font-mono);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--cf-ink);
+    }
+
+    /* Bento Visual Mini-Frames */
+    .bento-visual {
+      padding: var(--cf-space-4);
+      border-radius: var(--cf-radius-sm);
+      border: 1px solid var(--cf-border);
+      background: var(--cf-bg);
+      font-family: var(--cf-font-mono);
+      font-size: 0.8125rem;
+      color: var(--cf-ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-2);
+    }
+
+    .bento-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--cf-space-3);
+    }
+
+    .bento-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: var(--cf-radius-pill);
+      background: var(--cf-border);
+      overflow: hidden;
+    }
+
+    .bento-bar__fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--cf-accent);
+    }
+
+    /* Bottom Framed CTA Band (40px / 40px stack + ~50px/s ticker) */
+    .cta-band-wrap {
+      padding-inline: var(--cf-hero-gutter);
+      padding-block-end: var(--cf-hero-gutter);
+    }
+
+    .cta-band-card {
+      position: relative;
+      overflow: hidden;
+      max-width: var(--cf-shell-max);
+      margin-inline: auto;
+      border-radius: var(--cf-radius-2xl);
+      background: var(--cf-hero-bg);
+      color: var(--cf-hero-ink);
+      border: 1px solid var(--cf-hero-border);
+      padding: var(--cf-space-12) var(--cf-gutter-x) var(--cf-space-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-10); /* 40px */
+    }
+
+    @media (min-width: 48rem) {
+      .cta-band-card {
+        padding: var(--cf-space-16) var(--cf-space-12) var(--cf-space-10);
+      }
+    }
+
+    .cta-band-copy {
+      max-width: var(--cf-cta-max); /* 896px */
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-10); /* 40px */
+    }
+
+    .cta-band-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--cf-space-2); /* 8px mobile */
+    }
+
+    @media (min-width: 48rem) {
+      .cta-band-actions {
+        gap: var(--cf-space-1); /* 4px desktop */
+      }
+    }
+
+    .cta-ticker-wrap {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-block-start: var(--cf-space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--cf-space-4);
+    }
+
+    .cta-ticker-item {
+      font-family: var(--cf-font-mono);
+      font-size: 0.875rem;
+      color: var(--cf-hero-muted);
+      white-space: nowrap;
+    }
+
+    /* Footer Wordmark & 32x32px Theme Switcher (2px gap) */
+    .footer-wordmark-row {
+      margin-block-start: var(--cf-space-10);
+      padding-block: var(--cf-space-6);
+      border-top: 1px solid var(--cf-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--cf-space-4);
+      overflow: hidden; /* prevents +56px scroll-driven slide from overflowing x */
+    }
+
+    .footer-wordmark-text {
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--cf-ink);
+      user-select: none;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--cf-space-0-5); /* 2px (--footer-theme-gap) */
+      padding: var(--cf-space-1);
+      border-radius: var(--cf-radius-pill);
+      border: 1px solid var(--cf-border);
+      background: var(--cf-bg);
+    }
+
+    .theme-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--cf-radius-pill);
+      border: 0;
+      background: transparent;
+      color: var(--cf-ink-muted);
+      font-family: var(--cf-font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: background-color var(--cf-dur-ui) var(--cf-ease-out),
+                  color var(--cf-dur-ui) var(--cf-ease-out);
+    }
+
+    @media (min-width: 64rem) {
+      .theme-btn {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      background: var(--cf-accent);
+      color: var(--cf-accent-ink);
+    }
+
+    .theme-btn:focus-visible {
+      outline: 3px solid var(--cf-ring);
+      outline-offset: 2px;
+    }
+
+    .footer-legal {
+      margin-block-start: var(--cf-space-4);
+      padding-block-end: var(--cf-space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cf-space-3); /* 12px mobile */
+      color: var(--cf-ink-muted);
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 48rem) {
+      .footer-legal {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--cf-space-8); /* 32px desktop */
+      }
+    }
+
+    .footer-legal__links {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--cf-space-6);
+      row-gap: var(--cf-space-2); /* 8px */
+    }
+
+    .footer-legal__links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-legal__links a:hover {
+      color: var(--cf-ink);
+    }
+
+    .footer-cat-title {
+      margin: 0 0 var(--cf-space-1);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--cf-ink);
+      letter-spacing: var(--cf-tracking-small);
+    }
+  </style>
+</head>
+<body class="cf-dot-canvas">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- ====================================================================
+       1. STICKY SCROLL-COLLAPSING HEADER (72px -> 54px) + MEGA-MENU
+       ==================================================================== -->
+  <header class="cf-header" id="site-header">
+    <div class="cf-header__inner">
+      <a href="#top" class="brand-mark" aria-label="Meridian Home">
+        <span class="brand-mark__badge" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M2 12L6 4L10 9L14 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Meridian</span>
+      </a>
+
+      <nav class="cf-nav-primary" id="desktop-nav" aria-label="Primary navigation">
+        <div class="cf-nav-pill-bg" id="nav-pill-bg" aria-hidden="true"></div>
+        <button type="button" class="cf-nav-link" data-menu="platform" aria-expanded="false" aria-controls="mega-panel-platform">
+          <span>Platform</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="cf-nav-link" data-menu="workflows" aria-expanded="false" aria-controls="mega-panel-workflows">
+          <span>Workflows</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a href="#capabilities" class="cf-nav-link">Capabilities</a>
+        <a href="#faq" class="cf-nav-link">FAQ</a>
+      </nav>
+
+      <div class="cf-header__utilities">
+        <a href="#cta-band" class="cf-btn cf-btn--secondary cf-btn--utility desktop-utility-only cf-utility-expanded-only">Sign in</a>
+        <a href="#cta-band" class="cf-btn cf-btn--primary cf-btn--utility desktop-utility-only cf-utility-expanded-only">Start free</a>
+        <a href="#cta-band" class="cf-btn cf-btn--primary cf-btn--utility cf-sticky-cta">Start building</a>
+
+        <button type="button" class="cf-btn cf-btn--secondary cf-btn--utility mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <span class="cf-icon-swap" id="mobile-menu-icon" aria-hidden="true">
+            <svg class="cf-icon-swap__off" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="cf-icon-swap__on" width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mega-Menu Backdrop Scrim (200ms) & Shell (100ms) + Crossfading Panels (150ms) -->
+  <div class="cf-megamenu-scrim" id="megamenu-scrim" aria-hidden="true"></div>
+  <div class="cf-megamenu-shell" id="megamenu-shell" role="region" aria-label="Navigation menu">
+    <div class="cf-megamenu-panels">
+      <div class="cf-megamenu-panel" id="mega-panel-platform">
+        <div class="megamenu-grid">
+          <div>
+            <p class="megamenu-col__title">Execution Core</p>
+            <a href="#architecture" class="megamenu-item">
+              <span class="megamenu-item__name">Hermetic Build Graph</span>
+              <span class="megamenu-item__desc">Content-addressed caching across 42 build PoPs.</span>
+            </a>
+            <a href="#capabilities" class="megamenu-item">
+              <span class="megamenu-item__name">Ephemeral Previews</span>
+              <span class="megamenu-item__desc">Isolated pull-request sandboxes spun up in 1.8s.</span>
+            </a>
+          </div>
+          <div>
+            <p class="megamenu-col__title">Verification</p>
+            <a href="#bento-features" class="megamenu-item">
+              <span class="megamenu-item__name">Replayable Test Shards</span>
+              <span class="megamenu-item__desc">Split 10,000 tests automatically across stateless workers.</span>
+            </a>
+            <a href="#bento-features" class="megamenu-item">
+              <span class="megamenu-item__name">Artifact Attestation</span>
+              <span class="megamenu-item__desc">Signed SLSA provenance generated on every commit.</span>
+            </a>
+          </div>
+          <div>
+            <p class="megamenu-col__title">Operations</p>
+            <a href="#customers" class="megamenu-item">
+              <span class="megamenu-item__name">Live Trace Telemetry</span>
+              <span class="megamenu-item__desc">Zero-overhead span capture per build target.</span>
+            </a>
+            <a href="#faq" class="megamenu-item">
+              <span class="megamenu-item__name">Self-Hosted Runners</span>
+              <span class="megamenu-item__desc">Drop-in bridge for private VPC artifact registries.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cf-megamenu-panel" id="mega-panel-workflows">
+        <div class="megamenu-grid">
+          <div>
+            <p class="megamenu-col__title">By Team Size</p>
+            <a href="#bento-features" class="megamenu-item">
+              <span class="megamenu-item__name">Product Engineering</span>
+              <span class="megamenu-item__desc">Instant visual diffs and preview links in every PR.</span>
+            </a>
+            <a href="#bento-features" class="megamenu-item">
+              <span class="megamenu-item__name">Platform Infrastructure</span>
+              <span class="megamenu-item__desc">Enforce deterministic toolchains across monorepos.</span>
+            </a>
+          </div>
+          <div>
+            <p class="megamenu-col__title">Ecosystem</p>
+            <a href="#capabilities" class="megamenu-item">
+              <span class="megamenu-item__name">Rust, Go &amp; TypeScript</span>
+              <span class="megamenu-item__desc">Native remote cache plugins with zero YAML drift.</span>
+            </a>
+            <a href="#capabilities" class="megamenu-item">
+              <span class="megamenu-item__name">Containerless Deploys</span>
+              <span class="megamenu-item__desc">Ship immutable bundles directly to staging and prod.</span>
+            </a>
+          </div>
+          <div>
+            <p class="megamenu-col__title">Resources</p>
+            <a href="#faq" class="megamenu-item">
+              <span class="megamenu-item__name">Architecture Guide</span>
+              <span class="megamenu-item__desc">Read how content-hash scheduling cuts CI time by 74%.</span>
+            </a>
+            <a href="#cta-band" class="megamenu-item">
+              <span class="megamenu-item__name">Migration Checklist</span>
+              <span class="megamenu-item__desc">Move from legacy runners in under 15 minutes.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer (390px) -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer__list">
+      <li><a href="#architecture" class="mobile-drawer__link">Architecture</a></li>
+      <li><a href="#customers" class="mobile-drawer__link">Customer Stories</a></li>
+      <li><a href="#capabilities" class="mobile-drawer__link">Capabilities</a></li>
+      <li><a href="#bento-features" class="mobile-drawer__link">Platform Bento</a></li>
+      <li><a href="#faq" class="mobile-drawer__link">FAQ</a></li>
+    </ul>
+    <div class="cta-band-actions">
+      <a href="#cta-band" class="cf-btn cf-btn--primary cf-btn--hero">Start building for free</a>
+      <a href="#cta-band" class="cf-btn cf-btn--secondary cf-btn--hero">Read documentation</a>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MAIN PAGE VERTICAL STACK (.cf-page-stack: 48px -> 64px -> 80px)
+       ==================================================================== -->
+  <main id="main-content" class="cf-page-stack">
+
+    <!-- 2. HERO SECTION (1480px shell, 16px radius, Immediate LCP opacity: 1, 40px / 56px stack) -->
+    <section id="top" class="cf-hero-wrap" aria-labelledby="hero-heading">
+      <div class="cf-hero-card">
+        <div class="hero-ambient-grid" aria-hidden="true"></div>
+        <div class="cf-hero-stack">
+          <div class="hero-status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Meridian Engine v4.2 · 99.998% remote cache hit rate</span>
+          </div>
+          <h1 id="hero-heading" class="cf-h1">Deterministic builds at the speed of thought.</h1>
+          <p class="cf-lead hero-copy-muted">
+            Meridian runs hermetic build graphs, instant pull-request previews, and replayable test shards—so distributed engineering teams ship without waiting on queues.
+          </p>
+          <div class="cf-hero-stack__actions">
+            <a href="#cta-band" class="cf-btn cf-btn--primary cf-btn--hero">
+              <span>Start building for free</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#capabilities" class="cf-btn cf-btn--ghost-light cf-btn--hero">
+              <span>Explore architecture</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ARCHITECTURAL 3-COLUMN HAIRLINE GRID (1200px frame, gap: 0, 1px borders, _link-arrow) -->
+    <section id="architecture" class="section-band cf-px-section" aria-labelledby="arch-heading">
+      <div class="cf-frame">
+        <div class="cf-section-head--tight" style="margin-block-end: var(--cf-space-8);">
+          <h2 id="arch-heading" class="cf-h2">Built like an instrument, not a queue.</h2>
+          <p class="cf-lead" style="color: var(--cf-ink-muted);">
+            Zero-drift build inputs, isolated sandboxes, and global artifact caching unified inside one predictable pipeline.
+          </p>
+        </div>
+
+        <div class="cf-hairline-grid cf-hairline-grid--3 cf-reg-corners">
+          <article class="cf-hairline-cell cf-reveal">
+            <span class="hairline-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="9" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 4.5H11.5V9" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+            <h3 class="cf-h3-card">Content-addressed caching</h3>
+            <p class="cf-body hairline-cell__body">
+              Every build step hashes inputs down to compiler flags, reusing verified artifacts across CI and developer laptops.
+            </p>
+            <a href="#capabilities" class="cf-link-arrow">
+              <span class="cf-link-arrow__label">Inspect cache model</span>
+              <span class="cf-link-arrow__icon" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <article class="cf-hairline-cell cf-reveal">
+            <span class="hairline-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 5V8L10.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3 class="cf-h3-card">1.8-second preview branches</h3>
+            <p class="cf-body hairline-cell__body">
+              Push any commit to mint an isolated URL with seeded fixtures, inspectable logs, and automatic teardown on merge.
+            </p>
+            <a href="#capabilities" class="cf-link-arrow">
+              <span class="cf-link-arrow__label">Preview workflow</span>
+              <span class="cf-link-arrow__icon" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <article class="cf-hairline-cell cf-reveal">
+            <span class="hairline-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 11L6.5 7.5L9 10L13 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3 class="cf-h3-card">Adaptive test sharding</h3>
+            <p class="cf-body hairline-cell__body">
+              Historical timing telemetry balances parallel workers automatically, eliminating long-tail stragglers in monorepos.
+            </p>
+            <a href="#bento-features" class="cf-link-arrow">
+              <span class="cf-link-arrow__label">See shard metrics</span>
+              <span class="cf-link-arrow__icon" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LOGO MARQUEE (40s ambient + WCAG 2.2.2 Pause) + STAGGERED CUSTOMER STORIES (33ms steps) -->
+    <section id="customers" class="section-band cf-px-section cf-chapter-break" aria-labelledby="customers-heading">
+      <div class="cf-frame">
+        <div class="cf-section-head--airy" style="margin-block-end: var(--cf-space-10);">
+          <h2 id="customers-heading" class="cf-h2-display">Trusted by high-velocity teams shipping daily.</h2>
+          <p class="cf-lead" style="color: var(--cf-ink-muted);">
+            Engineering organizations cut median pull-request wait times from 24 minutes to under 90 seconds.
+          </p>
+        </div>
+
+        <div class="marquee-toolbar">
+          <span class="cf-micro" style="color: var(--cf-ink-muted);">AMBIENT TEAM STRIP · 40S LINEAR · IO-PAUSED OFF-SCREEN</span>
+          <button type="button" class="cf-btn cf-btn--media" id="logo-marquee-toggle">Pause logos</button>
+        </div>
+
+        <div class="cf-marquee" id="logo-marquee" style="--cf-marquee-dur: 40s; margin-block-end: var(--cf-space-8);">
+          <div class="cf-marquee__track">
+            <div class="cf-marquee__group">
+              <span class="logo-chip">Northstar Labs</span>
+              <span class="logo-chip">Kestrel Audio</span>
+              <span class="logo-chip">Vellum Health</span>
+              <span class="logo-chip">Cinder Robotics</span>
+              <span class="logo-chip">Helios Freight</span>
+              <span class="logo-chip">Aether Ledger</span>
+              <span class="logo-chip">Quarry Data</span>
+            </div>
+            <div class="cf-marquee__group" aria-hidden="true">
+              <span class="logo-chip">Northstar Labs</span>
+              <span class="logo-chip">Kestrel Audio</span>
+              <span class="logo-chip">Vellum Health</span>
+              <span class="logo-chip">Cinder Robotics</span>
+              <span class="logo-chip">Helios Freight</span>
+              <span class="logo-chip">Aether Ledger</span>
+              <span class="logo-chip">Quarry Data</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Staggered Customer Story Switcher (0 / 50 / 83 / 116ms over 400ms) -->
+        <div class="story-shell cf-reveal">
+          <div class="story-tabs" role="tablist" aria-label="Customer stories">
+            <button type="button" class="story-tab" role="tab" aria-selected="true" data-story="northstar">Northstar Labs</button>
+            <button type="button" class="story-tab" role="tab" aria-selected="false" data-story="kestrel">Kestrel Audio</button>
+            <button type="button" class="story-tab" role="tab" aria-selected="false" data-story="vellum">Vellum Health</button>
+            <button type="button" class="story-tab" role="tab" aria-selected="false" data-story="cinder">Cinder Robotics</button>
+          </div>
+          <div class="story-body" id="story-panel" role="tabpanel">
+            <div class="story-metric-box cf-story-stagger" style="--cf-story-delay: 50ms;">
+              <span class="cf-micro" style="color: var(--cf-ink-muted);">MEDIAN CI DURATION</span>
+              <span class="story-metric-val" id="story-metric">1m 14s</span>
+              <span class="cf-caption" style="color: var(--cf-ink-muted);" id="story-submetric">Down from 19m 40s across 480 packages</span>
+            </div>
+            <div class="story-copy-stack">
+              <blockquote class="cf-h3-quote cf-story-stagger" style="margin: 0; --cf-story-delay: 83ms;" id="story-quote">
+                &ldquo;Meridian turned our monorepo from a bottleneck into a competitive advantage. Every engineer gets deterministic remote hits on the first push.&rdquo;
+              </blockquote>
+              <p class="cf-caption cf-story-stagger" style="color: var(--cf-ink-muted); --cf-story-delay: 116ms;" id="story-author">
+                Hannah Sato · VP of Platform Engineering, Northstar Labs
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GLIDING CLIP-PATH PILL TAB SHOWCASE (350ms Spatial Glide + 180ms Grid Crossfade) -->
+    <section id="capabilities" class="section-band cf-px-section cf-chapter-break" aria-labelledby="cap-heading">
+      <div class="cf-frame">
+        <div class="cf-section-head--tight" style="margin-block-end: var(--cf-space-8);">
+          <h2 id="cap-heading" class="cf-h2">One graph for build, preview, and release.</h2>
+          <p class="cf-lead" style="color: var(--cf-ink-muted);">
+            Switch disciplines seamlessly—the active indicator glides via GPU-composited clip-path with zero text contrast clash.
+          </p>
+        </div>
+
+        <!-- Desktop 50px Floating Pill Track -->
+        <div class="tabs-desktop-wrap">
+          <div class="cf-tabs-bar" id="gliding-tabs" role="tablist" aria-label="Platform capabilities">
+            <button type="button" class="cf-tab-btn" role="tab" aria-selected="true" data-tab="0" id="tab-btn-0" aria-controls="tab-panel-0">Remote Cache</button>
+            <button type="button" class="cf-tab-btn" role="tab" aria-selected="false" data-tab="1" id="tab-btn-1" aria-controls="tab-panel-1">Preview Sandboxes</button>
+            <button type="button" class="cf-tab-btn" role="tab" aria-selected="false" data-tab="2" id="tab-btn-2" aria-controls="tab-panel-2">Release Provenance</button>
+            <div class="cf-tabs-overlay" id="gliding-tabs-overlay" aria-hidden="true">
+              <span class="cf-tabs-overlay__label">Remote Cache</span>
+              <span class="cf-tabs-overlay__label">Preview Sandboxes</span>
+              <span class="cf-tabs-overlay__label">Release Provenance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile 44px Collapsed Dropdown Selector Pill -->
+        <div class="tabs-mobile-wrap">
+          <label for="mobile-tab-select" class="skip-link">Select platform capability</label>
+          <select id="mobile-tab-select" class="tabs-mobile-select">
+            <option value="0">Remote Cache</option>
+            <option value="1">Preview Sandboxes</option>
+            <option value="2">Release Provenance</option>
+          </select>
+        </div>
+
+        <!-- Zero-Height-Jump Overlapping Grid Panels (180ms Crossfade) -->
+        <div class="cf-tab-panels">
+          <div class="cf-tab-panel is-active" id="tab-panel-0" role="tabpanel" aria-labelledby="tab-btn-0">
+            <div class="split-panel">
+              <div class="split-panel__copy">
+                <span class="cf-micro" style="color: var(--cf-accent);">01 / REMOTE CACHE</span>
+                <h3 class="cf-h3-quote">Never compile the same commit twice.</h3>
+                <p class="cf-body" style="color: var(--cf-ink-muted);">
+                  Content-addressed CAS storage replicates build outputs to edge nodes closest to your runners, cutting cold cache misses to sub-second restores.
+                </p>
+                <div style="margin-block-start: var(--cf-space-2);">
+                  <a href="#cta-band" class="cf-btn cf-btn--secondary cf-btn--card">Configure remote cache</a>
+                </div>
+              </div>
+              <div class="quota-grid">
+                <div class="quota-card">
+                  <span class="quota-card__val">99.998%</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Cache hit durability</span>
+                </div>
+                <div class="quota-card">
+                  <span class="quota-card__val">42 PoPs</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Global CAS edge nodes</span>
+                </div>
+                <div class="quota-card quota-card--wide">
+                  <span class="quota-card__val">14.2 GB/s</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Sustained parallel artifact restore throughput</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cf-tab-panel" id="tab-panel-1" role="tabpanel" aria-labelledby="tab-btn-1" aria-hidden="true">
+            <div class="split-panel">
+              <div class="split-panel__copy">
+                <span class="cf-micro" style="color: var(--cf-accent);">02 / PREVIEW SANDBOXES</span>
+                <h3 class="cf-h3-quote">Live review URLs for every pull request.</h3>
+                <p class="cf-body" style="color: var(--cf-ink-muted);">
+                  Spin up full-stack ephemeral environments complete with copy-on-write database branches and shareable trace links in under two seconds.
+                </p>
+                <div style="margin-block-start: var(--cf-space-2);">
+                  <a href="#cta-band" class="cf-btn cf-btn--secondary cf-btn--card">Launch a sandbox</a>
+                </div>
+              </div>
+              <div class="quota-grid">
+                <div class="quota-card">
+                  <span class="quota-card__val">1.8s</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Cold boot to HTTPS URL</span>
+                </div>
+                <div class="quota-card">
+                  <span class="quota-card__val">Zero idle</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Scale-to-zero hibernation</span>
+                </div>
+                <div class="quota-card quota-card--wide">
+                  <span class="quota-card__val">Copy-on-write</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Instant branched fixtures without duplicating storage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cf-tab-panel" id="tab-panel-2" role="tabpanel" aria-labelledby="tab-btn-2" aria-hidden="true">
+            <div class="split-panel">
+              <div class="split-panel__copy">
+                <span class="cf-micro" style="color: var(--cf-accent);">03 / RELEASE PROVENANCE</span>
+                <h3 class="cf-h3-quote">Cryptographic trust from commit to edge.</h3>
+                <p class="cf-body" style="color: var(--cf-ink-muted);">
+                  Every build emits signed SLSA Level 3 attestations and reproducible SBOM manifests verified automatically before traffic shifts.
+                </p>
+                <div style="margin-block-start: var(--cf-space-2);">
+                  <a href="#cta-band" class="cf-btn cf-btn--secondary cf-btn--card">Review security spec</a>
+                </div>
+              </div>
+              <div class="quota-grid">
+                <div class="quota-card">
+                  <span class="quota-card__val">SLSA L3</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Signed build provenance</span>
+                </div>
+                <div class="quota-card">
+                  <span class="quota-card__val">100%</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Bit-for-bit reproducible</span>
+                </div>
+                <div class="quota-card quota-card--wide">
+                  <span class="quota-card__val">Sub-200ms</span>
+                  <span class="cf-caption" style="color: var(--cf-ink-muted);">Instant immutable rollback across every region</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 12-COLUMN ASYMMETRIC BENTO GRID (8+4 / 4+8, gap: 8px, 373px desktop row H, 4px radius) -->
+    <section id="bento-features" class="section-band cf-px-section cf-chapter-break" aria-labelledby="bento-heading">
+      <div class="cf-frame">
+        <div class="cf-section-head--tight" style="margin-block-end: var(--cf-space-8);">
+          <h2 id="bento-heading" class="cf-h2">Tailored to every engineering discipline.</h2>
+          <p class="cf-lead" style="color: var(--cf-ink-muted);">
+            Tight 8px architectural bento spacing keeps complex diagnostics crisp without visual noise.
+          </p>
+        </div>
+
+        <div class="cf-bento-grid">
+          <!-- Row 1: Span 8 + Span 4 -->
+          <article class="cf-bento-card cf-span-8 cf-reveal">
+            <div class="cf-bento-card__copy">
+              <span class="cf-micro" style="color: var(--cf-accent);">MONOREPO SCHEDULER</span>
+              <h3 class="cf-h3-card">Dependency-aware parallel DAG execution</h3>
+              <p class="cf-body" style="color: var(--cf-ink-muted);">
+                Automatically fans out affected packages while skipping untouched subgraphs, keeping p95 build latency flat as your codebase scales past 1,000 modules.
+              </p>
+            </div>
+            <div class="bento-visual" aria-label="Sample build stage durations">
+              <div class="bento-bar-row">
+                <span>@core/schema</span>
+                <div class="bento-bar"><div class="bento-bar__fill" style="width: 24%;"></div></div>
+                <span>0.4s (cached)</span>
+              </div>
+              <div class="bento-bar-row">
+                <span>@app/web-client</span>
+                <div class="bento-bar"><div class="bento-bar__fill" style="width: 68%;"></div></div>
+                <span>11.2s</span>
+              </div>
+              <div class="bento-bar-row">
+                <span>@edge/router</span>
+                <div class="bento-bar"><div class="bento-bar__fill" style="width: 42%;"></div></div>
+                <span>4.8s</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cf-bento-card cf-span-4 cf-reveal">
+            <div class="cf-bento-card__copy">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-block-end: var(--cf-space-2);">
+                <span class="cf-micro" style="color: var(--cf-accent);">WORKER FLEET</span>
+                <!-- 3x3 Concentric Radial Pulse Matrix (0 / 250 / 500ms) -->
+                <div class="cf-pulse-matrix" aria-hidden="true">
+                  <span class="cf-pulse-matrix__dot" data-ring="2"></span>
+                  <span class="cf-pulse-matrix__dot" data-ring="1"></span>
+                  <span class="cf-pulse-matrix__dot" data-ring="2"></span>
+                  <span class="cf-pulse-matrix__dot" data-ring="1"></span>
+                  <span class="cf-pulse-matrix__dot" data-ring="0"></span>
+                  <span class="cf-pulse-matrix__dot" data-ring="1"></span>
+                  <span class="cf-pulse-matrix__dot" data-ring="2"></span>
+                  <span class="cf-pulse-matrix__dot" data-ring="1"></span>
+                  <span class="cf-pulse-matrix__dot" data-ring="2"></span>
+                </div>
+              </div>
+              <h3 class="cf-h3-card">Warm stateless runners</h3>
+              <p class="cf-body" style="color: var(--cf-ink-muted);">
+                Pre-warmed microVMs accept jobs in under 120ms with hardware-enforced isolation per task.
+              </p>
+            </div>
+            <a href="#faq" class="cf-link-arrow">
+              <span class="cf-link-arrow__label">Inspect isolation</span>
+              <span class="cf-link-arrow__icon" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Row 2: Span 4 + Span 8 -->
+          <article class="cf-bento-card cf-span-4 cf-reveal">
+            <div class="cf-bento-card__copy">
+              <span class="cf-micro" style="color: var(--cf-accent);">ZERO-CONFIG CLI</span>
+              <h3 class="cf-h3-card">One command locally and in CI</h3>
+              <p class="cf-body" style="color: var(--cf-ink-muted);">
+                Reproduce any failed pipeline step on your workstation with exact environment parity.
+              </p>
+            </div>
+            <div class="bento-visual">
+              <span>$ meridian run build --graph</span>
+              <span style="color: var(--brand-emerald);">&#10003; 18/18 targets verified (1.4s)</span>
+            </div>
+          </article>
+
+          <article class="cf-bento-card cf-span-8 cf-reveal">
+            <div class="cf-bento-card__copy">
+              <span class="cf-micro" style="color: var(--cf-accent);">OPEN TELEMETRY</span>
+              <h3 class="cf-h3-card">Flamegraphs and cache diagnostics built in</h3>
+              <p class="cf-body" style="color: var(--cf-ink-muted);">
+                Pinpoint cache busting variables, slow compiler passes, and flaky assertions without wiring external observability agents.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cf-space-4);">
+              <div style="display: flex; gap: var(--cf-space-6);">
+                <div>
+                  <div class="cf-h3-quote">0.3ms</div>
+                  <div class="cf-caption" style="color: var(--cf-ink-muted);">Span capture overhead</div>
+                </div>
+                <div>
+                  <div class="cf-h3-quote">30d</div>
+                  <div class="cf-caption" style="color: var(--cf-ink-muted);">Queryable trace retention</div>
+                </div>
+              </div>
+              <a href="#cta-band" class="cf-link-arrow">
+                <span class="cf-link-arrow__label">Explore telemetry</span>
+                <span class="cf-link-arrow__icon" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ ACCORDION (Native <details>::details-content + 200ms Swift Chevron) -->
+    <section id="faq" class="section-band cf-px-section cf-chapter-break" aria-labelledby="faq-heading">
+      <div class="cf-frame" style="max-width: 896px;">
+        <div class="cf-section-head--tight" style="margin-block-end: var(--cf-space-8);">
+          <h2 id="faq-heading" class="cf-h2">Frequently asked questions</h2>
+          <p class="cf-lead" style="color: var(--cf-ink-muted);">
+            Smooth intrinsic-size disclosure backed by native HTML semantics and 200ms Swift chevron rotation.
+          </p>
+        </div>
+
+        <div class="cf-accordion">
+          <details open>
+            <summary>
+              <span>How does Meridian integrate with existing GitHub Actions or GitLab CI?</span>
+              <svg class="cf-accordion__chevron" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="cf-accordion__body">
+              <p class="cf-body">
+                Drop in the single-line Meridian CLI shim inside your existing workflow file. You keep your current Git triggers, secrets, and branch protections while offloading graph scheduling and remote caching immediately.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>Can we run Meridian workers inside our own private VPC?</span>
+              <svg class="cf-accordion__chevron" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="cf-accordion__body">
+              <p class="cf-body">
+                Yes. Deploy our lightweight stateless runner agent inside AWS, GCP, or bare-metal clusters. Source code and build artifacts never leave your network boundary while the control plane coordinates encrypted digests.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>What happens when an engineer enables Reduced Motion in their OS?</span>
+              <svg class="cf-accordion__chevron" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="cf-accordion__body">
+              <p class="cf-body">
+                All infinite marquees, concentric matrix pulses, scroll-driven slides, and spatial translates stop immediately while color, border, and focus indicators remain crisp—ensuring zero hidden content and zero motion discomfort.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FRAMED BOTTOM CTA BAND (1480px shell, 40px / 40px stack, 4px/8px btn pair, ~50px/s ticker) -->
+    <section id="cta-band" class="cta-band-wrap" aria-labelledby="cta-heading">
+      <div class="cta-band-card">
+        <div class="cta-band-copy">
+          <h2 id="cta-heading" class="cf-h2-display">Build without waiting on CI queues.</h2>
+          <p class="cf-lead hero-copy-muted">
+            Connect your repository in two minutes and experience deterministic caching, instant preview sandboxes, and zero-drift releases.
+          </p>
+          <div class="cta-band-actions">
+            <a href="#top" class="cf-btn cf-btn--primary cf-btn--hero">Start building for free</a>
+            <a href="#capabilities" class="cf-btn cf-btn--ghost-light cf-btn--hero">Read the docs</a>
+          </div>
+        </div>
+
+        <div class="cta-ticker-wrap">
+          <button type="button" class="cf-btn cf-btn--media" id="cta-ticker-toggle" style="flex-shrink: 0;">Pause ticker</button>
+          <div class="cf-marquee" id="cta-ticker" style="--cf-marquee-dur: 26s; flex: 1;">
+            <div class="cf-marquee__track">
+              <div class="cf-marquee__group">
+                <span class="cta-ticker-item">42 global CAS edge regions</span>
+                <span class="cta-ticker-item">&middot;</span>
+                <span class="cta-ticker-item">1.8s ephemeral preview environments</span>
+                <span class="cta-ticker-item">&middot;</span>
+                <span class="cta-ticker-item">Signed SLSA Level 3 provenance</span>
+                <span class="cta-ticker-item">&middot;</span>
+                <span class="cta-ticker-item">Zero YAML lock-in</span>
+                <span class="cta-ticker-item">&middot;</span>
+              </div>
+              <div class="cf-marquee__group" aria-hidden="true">
+                <span class="cta-ticker-item">42 global CAS edge regions</span>
+                <span class="cta-ticker-item">&middot;</span>
+                <span class="cta-ticker-item">1.8s ephemeral preview environments</span>
+                <span class="cta-ticker-item">&middot;</span>
+                <span class="cta-ticker-item">Signed SLSA Level 3 provenance</span>
+                <span class="cta-ticker-item">&middot;</span>
+                <span class="cta-ticker-item">Zero YAML lock-in</span>
+                <span class="cta-ticker-item">&middot;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       9. 4-COLUMN FOOTER (1480px, 32px gap, 40px category Y, 2-col mobile,
+          32x32px theme switcher + Scroll-Driven Wordmark Slide)
+       ==================================================================== -->
+  <footer class="cf-footer" style="margin-block-start: 0;">
+    <div class="cf-footer__inner">
+      <div class="cf-footer__grid">
+        <div class="cf-footer__col">
+          <div>
+            <p class="footer-cat-title">Platform</p>
+            <a href="#architecture" class="cf-footer__link">Build Graph</a>
+            <a href="#capabilities" class="cf-footer__link">Remote Cache</a>
+            <a href="#capabilities" class="cf-footer__link">Preview Sandboxes</a>
+            <a href="#bento-features" class="cf-footer__link">Test Sharding</a>
+          </div>
+        </div>
+        <div class="cf-footer__col">
+          <div>
+            <p class="footer-cat-title">Developers</p>
+            <a href="#capabilities" class="cf-footer__link">Documentation</a>
+            <a href="#bento-features" class="cf-footer__link">CLI Reference</a>
+            <a href="#faq" class="cf-footer__link">Status &amp; SLA</a>
+            <a href="#faq" class="cf-footer__link">Changelog</a>
+          </div>
+        </div>
+        <div class="cf-footer__col">
+          <div>
+            <p class="footer-cat-title">Security</p>
+            <a href="#capabilities" class="cf-footer__link">SLSA Provenance</a>
+            <a href="#faq" class="cf-footer__link">VPC Runners</a>
+            <a href="#faq" class="cf-footer__link">SOC 2 Type II</a>
+            <a href="#faq" class="cf-footer__link">Trust Center</a>
+          </div>
+        </div>
+        <div class="cf-footer__col">
+          <div>
+            <p class="footer-cat-title">Company</p>
+            <a href="#customers" class="cf-footer__link">Customers</a>
+            <a href="#cta-band" class="cf-footer__link">Pricing</a>
+            <a href="#cta-band" class="cf-footer__link">Engineering Blog</a>
+            <a href="#cta-band" class="cf-footer__link">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-wordmark-row">
+        <span class="footer-wordmark-text cf-scroll-wordmark" aria-hidden="true">Meridian</span>
+        <div class="theme-switcher" role="group" aria-label="Surface palette switcher">
+          <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="true" title="Slate Light">L</button>
+          <button type="button" class="theme-btn" data-set-theme="paper" aria-pressed="false" title="Warm Paper">P</button>
+          <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" title="Dark Slate">D</button>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>&copy; 2026 Meridian Systems Inc. Built strictly with cloudflare-motion-spacing.css.</span>
+        <div class="footer-legal__links">
+          <a href="#top">Privacy</a>
+          <a href="#top">Terms</a>
+          <a href="#top">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      /* ------------------------------------------------------------------
+         1. Sticky Scroll-Collapsing Header (72px -> 54px)
+         ------------------------------------------------------------------ */
+      const header = document.getElementById('site-header');
+      let lastCollapsed = false;
+      function updateHeaderCollapse() {
+        const shouldCollapse = window.scrollY > 360;
+        if (shouldCollapse !== lastCollapsed) {
+          lastCollapsed = shouldCollapse;
+          header.classList.toggle('is-collapsed', shouldCollapse);
+          if (shouldCollapse) closeMegaMenu();
+        }
+      }
+      window.addEventListener('scroll', updateHeaderCollapse, { passive: true });
+      updateHeaderCollapse();
+
+      /* ------------------------------------------------------------------
+         2. Desktop Mega-Menu + Gliding Nav Pill Highlight
+         ------------------------------------------------------------------ */
+      const desktopNav = document.getElementById('desktop-nav');
+      const navPill = document.getElementById('nav-pill-bg');
+      const menuTriggers = desktopNav.querySelectorAll('[data-menu]');
+      const navLinks = desktopNav.querySelectorAll('.cf-nav-link');
+      const scrim = document.getElementById('megamenu-scrim');
+      const shell = document.getElementById('megamenu-shell');
+      const panels = shell.querySelectorAll('.cf-megamenu-panel');
+      let activeMenu = null;
+      let closeTimer = null;
+
+      function positionNavPill(el) {
+        const navRect = desktopNav.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        const leftPx = Math.max(0, elRect.left - navRect.left);
+        const rightPx = Math.max(0, navRect.right - elRect.right);
+        navPill.style.setProperty('--cf-nav-clip-l', `${leftPx}px`);
+        navPill.style.setProperty('--cf-nav-clip-r', `${rightPx}px`);
+        navPill.style.opacity = '1';
+      }
+
+      function openMegaMenu(menuId, triggerEl) {
+        clearTimeout(closeTimer);
+        activeMenu = menuId;
+        desktopNav.classList.add('has-active');
+        navLinks.forEach((l) => l.classList.toggle('is-active', l === triggerEl));
+        menuTriggers.forEach((btn) => btn.setAttribute('aria-expanded', String(btn === triggerEl)));
+        positionNavPill(triggerEl);
+
+        scrim.classList.add('is-open');
+        shell.classList.add('is-open');
+        panels.forEach((p) => p.classList.toggle('is-active', p.id === `mega-panel-${menuId}`));
+      }
+
+      function closeMegaMenu() {
+        activeMenu = null;
+        desktopNav.classList.remove('has-active');
+        navLinks.forEach((l) => l.classList.remove('is-active'));
+        menuTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+        navPill.style.opacity = '0';
+        scrim.classList.remove('is-open');
+        shell.classList.remove('is-open');
+        panels.forEach((p) => p.classList.remove('is-active'));
+      }
+
+      function scheduleClose() {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(closeMegaMenu, 120);
+      }
+
+      menuTriggers.forEach((trigger) => {
+        trigger.addEventListener('pointerenter', () => openMegaMenu(trigger.dataset.menu, trigger));
+        trigger.addEventListener('click', () => {
+          if (activeMenu === trigger.dataset.menu) closeMegaMenu();
+          else openMegaMenu(trigger.dataset.menu, trigger);
+        });
+      });
+
+      navLinks.forEach((link) => {
+        if (!link.dataset.menu) {
+          link.addEventListener('pointerenter', () => {
+            if (activeMenu) closeMegaMenu();
+            positionNavPill(link);
+          });
+        }
+      });
+
+      desktopNav.addEventListener('pointerleave', scheduleClose);
+      shell.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+      shell.addEventListener('pointerleave', scheduleClose);
+      scrim.addEventListener('click', closeMegaMenu);
+      shell.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMegaMenu));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMegaMenu();
+          setMobileDrawer(false);
+        }
+      });
+
+      /* ------------------------------------------------------------------
+         3. Mobile Drawer + .cf-icon-swap (200ms blur+scale morph)
+         ------------------------------------------------------------------ */
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileIcon = document.getElementById('mobile-menu-icon');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      function setMobileDrawer(open) {
+        mobileToggle.setAttribute('aria-expanded', String(open));
+        mobileIcon.classList.toggle('is-swapped', open);
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+        setMobileDrawer(!isOpen);
+      });
+      mobileDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => setMobileDrawer(false));
+      });
+
+      /* ------------------------------------------------------------------
+         4. Gliding clip-path Pill Tabs (350ms Spatial Glide + 180ms Crossfade)
+         ------------------------------------------------------------------ */
+      const tabsBar = document.getElementById('gliding-tabs');
+      const tabButtons = Array.from(tabsBar.querySelectorAll('.cf-tab-btn'));
+      const tabOverlay = document.getElementById('gliding-tabs-overlay');
+      const tabPanels = [0, 1, 2].map((i) => document.getElementById(`tab-panel-${i}`));
+      const mobileSelect = document.getElementById('mobile-tab-select');
+      let activeTabIdx = 0;
+
+      function syncClipPath(index) {
+        const btn = tabButtons[index];
+        if (!btn || tabsBar.offsetWidth === 0) return;
+        const overlayRect = tabOverlay.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        if (overlayRect.width === 0) return;
+        const leftPx = Math.max(0, btnRect.left - overlayRect.left);
+        const rightPx = Math.max(0, overlayRect.right - btnRect.right);
+        tabOverlay.style.setProperty('--cf-clip-left', `${leftPx}px`);
+        tabOverlay.style.setProperty('--cf-clip-right', `${rightPx}px`);
+      }
+
+      function selectTab(index) {
+        activeTabIdx = index;
+        tabButtons.forEach((btn, i) => {
+          btn.setAttribute('aria-selected', String(i === index));
+        });
+        tabPanels.forEach((panel, i) => {
+          const isActive = i === index;
+          panel.classList.toggle('is-active', isActive);
+          panel.setAttribute('aria-hidden', String(!isActive));
+        });
+        mobileSelect.value = String(index);
+        syncClipPath(index);
+      }
+
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => selectTab(idx));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = (idx + 1) % tabButtons.length;
+            selectTab(next);
+            tabButtons[next].focus();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = (idx - 1 + tabButtons.length) % tabButtons.length;
+            selectTab(prev);
+            tabButtons[prev].focus();
+          }
+        });
+      });
+
+      mobileSelect.addEventListener('change', (e) => selectTab(Number(e.target.value)));
+      window.addEventListener('resize', () => syncClipPath(activeTabIdx));
+      requestAnimationFrame(() => syncClipPath(0));
+      document.fonts?.ready.then(() => syncClipPath(activeTabIdx));
+
+      /* ------------------------------------------------------------------
+         5. Customer Story Switcher (33ms Staggered 0/50/83/116ms Reveal)
+         ------------------------------------------------------------------ */
+      const stories = {
+        northstar: {
+          metric: '1m 14s',
+          submetric: 'Down from 19m 40s across 480 packages',
+          quote: '“Meridian turned our monorepo from a bottleneck into a competitive advantage. Every engineer gets deterministic remote hits on the first push.”',
+          author: 'Hannah Sato · VP of Platform Engineering, Northstar Labs'
+        },
+        kestrel: {
+          metric: '99.4%',
+          submetric: 'Remote cache hit ratio across Rust & C++ builds',
+          quote: '“Audio DSP builds used to stall releases for half an hour. Now preview binaries land in under two minutes with cryptographic provenance attached.”',
+          author: 'David Lindholm · Principal Systems Engineer, Kestrel Audio'
+        },
+        vellum: {
+          metric: '1.8s',
+          submetric: 'Preview sandbox boot time for clinical web apps',
+          quote: '“Designers and compliance reviewers inspect live PR sandboxes without waiting on shared staging environments or manual database resets.”',
+          author: 'Priya Nair · Head of Developer Experience, Vellum Health'
+        },
+        cinder: {
+          metric: '74% less',
+          submetric: 'Compute spend via adaptive parallel test sharding',
+          quote: '“Historical timing shards eliminated our 40-minute simulation stragglers and gave our robotics team predictable merge queues all day.”',
+          author: 'Marcus Vance · Staff Infrastructure Lead, Cinder Robotics'
+        }
+      };
+
+      const storyTabs = document.querySelectorAll('.story-tab');
+      const storyPanel = document.getElementById('story-panel');
+      const storyMetric = document.getElementById('story-metric');
+      const storySubmetric = document.getElementById('story-submetric');
+      const storyQuote = document.getElementById('story-quote');
+      const storyAuthor = document.getElementById('story-author');
+
+      storyTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const data = stories[tab.dataset.story];
+          if (!data) return;
+          storyTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          storyMetric.textContent = data.metric;
+          storySubmetric.textContent = data.submetric;
+          storyQuote.textContent = data.quote;
+          storyAuthor.textContent = data.author;
+
+          if (!reducedMotion.matches) {
+            storyPanel.querySelectorAll('.cf-story-stagger').forEach((el) => {
+              el.style.animation = 'none';
+              void el.offsetWidth;
+              el.style.animation = '';
+            });
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         6. Marquee WCAG 2.2.2 Pause Controls + Off-Screen IO Pause
+         ------------------------------------------------------------------ */
+      function wireMarquee(marqueeId, buttonId, pauseLabel, playLabel) {
+        const marquee = document.getElementById(marqueeId);
+        const btn = document.getElementById(buttonId);
+        if (!marquee || !btn) return;
+        let userPaused = false;
+
+        btn.addEventListener('click', () => {
+          userPaused = !userPaused;
+          marquee.classList.toggle('is-paused', userPaused);
+          btn.textContent = userPaused ? playLabel : pauseLabel;
+        });
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              marquee.classList.toggle('is-offscreen', !entry.isIntersecting);
+            });
+          },
+          { threshold: 0 }
+        );
+        io.observe(marquee);
+      }
+
+      wireMarquee('logo-marquee', 'logo-marquee-toggle', 'Pause logos', 'Play logos');
+      wireMarquee('cta-ticker', 'cta-ticker-toggle', 'Pause ticker', 'Play ticker');
+
+      /* ------------------------------------------------------------------
+         7. Restrained One-Shot Scroll Reveals (6px glide, threshold: 0)
+         ------------------------------------------------------------------ */
+      const revealEls = document.querySelectorAll('.cf-reveal');
+      if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target); // Once only; never re-hide read content
+              }
+            });
+          },
+          { threshold: 0, rootMargin: '0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
+
+      /* ------------------------------------------------------------------
+         8. Footer Brand-Agnostic Surface Theme Switcher (Light / Paper / Dark)
+         ------------------------------------------------------------------ */
+      const themeBtns = document.querySelectorAll('[data-set-theme]');
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const theme = btn.dataset.setTheme;
+          document.documentElement.setAttribute('data-theme', theme);
+          themeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          requestAnimationFrame(() => syncClipPath(activeTabIdx));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

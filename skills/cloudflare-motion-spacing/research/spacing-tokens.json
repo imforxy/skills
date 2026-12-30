@@ -1,0 +1,520 @@
+{
+  "$schema_note": "Empirically measured live DOM spacing, gap, container, grid, primitive, and optical typography tokens from https://www.cloudflare.com/ and subpages (/developer-platform/, /plans/) using Chrome getComputedStyle, getBoundingClientRect, and document.styleSheets.",
+  "meta": {
+    "audited_urls": [
+      "https://www.cloudflare.com/",
+      "https://www.cloudflare.com/developer-platform/",
+      "https://www.cloudflare.com/plans/"
+    ],
+    "audit_date": "2026-12-22",
+    "browser_engine": "Google Chrome (headless via Playwright)",
+    "viewports_measured": {
+      "wide": { "width_px": 1600, "height_px": 900 },
+      "desktop": { "width_px": 1440, "height_px": 900 },
+      "tablet": { "width_px": 1024, "height_px": 900 },
+      "mobile": { "width_px": 390, "height_px": 844 }
+    },
+    "design_system_detected": "Cloudflare 2026 Astro + Tailwind CSS v4 + Kumo UI",
+    "horizontal_overflow_px": {
+      "home_1600": 0,
+      "home_1440": 0,
+      "home_1024": 0,
+      "home_390": 0,
+      "dev_platform_1440": 0,
+      "plans_1440": 0,
+      "plans_390": 0
+    },
+    "access_notes": "All pages returned HTTP 200 with 20/20 accessible stylesheets, zero CAPTCHA/anti-bot gates, and no visible cookie banner obstruction in test locale (OneTrust SDK CSS rules are present in stylesheets)."
+  },
+  "base_scale": {
+    "provenance": "directly_extracted_css_variable",
+    "root_font_size_px": 16,
+    "unit_css_var": "--spacing",
+    "unit_value": "0.25rem",
+    "unit_px": 4,
+    "active_steps_px": [2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 112],
+    "active_steps_rem": [
+      "0.125rem", "0.25rem", "0.375rem", "0.5rem", "0.625rem", "0.75rem",
+      "0.875rem", "1rem", "1.25rem", "1.5rem", "2rem", "2.5rem",
+      "3rem", "3.5rem", "4rem", "5rem", "6rem", "7rem"
+    ]
+  },
+  "breakpoints": {
+    "provenance": "directly_extracted_media_queries",
+    "tailwind_core": {
+      "sm": { "rem": "40rem", "px": 640 },
+      "md": { "rem": "48rem", "px": 768 },
+      "lg": { "rem": "64rem", "px": 1024 },
+      "xl": { "rem": "80rem", "px": 1280 },
+      "2xl": { "rem": "96rem", "px": 1536 }
+    },
+    "component_specific_px": [400, 530, 550, 560, 600, 860, 1200, 1920]
+  },
+  "containers": {
+    "provenance": "directly_measured_and_css_vars",
+    "outer_shell_max_width_px": 1480,
+    "outer_shell_usage": "Header grid, hero framed card, bottom CTA framed card, footer",
+    "content_frame_max_width_px": 1200,
+    "content_frame_usage": "Primary architectural hairline grid frame, Region: Earth, Fortune 500, comparison split, pricing matrices, 12-col bento grid",
+    "split_hero_subpage_max_width_px": 1312,
+    "centered_display_heading_max_width_px": 1080,
+    "cta_band_container_max_width_px": 896,
+    "copy_measure_lead_max_width_px": 700,
+    "copy_measure_cta_body_max_width_px": 672,
+    "copy_measure_plans_subtitle_max_width_px": 600,
+    "css_container_tokens": {
+      "--container-xs": "20rem",
+      "--container-sm": "24rem",
+      "--container-md": "28rem",
+      "--container-lg": "32rem",
+      "--container-xl": "36rem",
+      "--container-2xl": "42rem",
+      "--container-3xl": "48rem",
+      "--container-4xl": "56rem"
+    }
+  },
+  "page_shell": {
+    "header": {
+      "height_px": {
+        "desktop_expanded": 72,
+        "desktop_scrolled_collapsed": 54,
+        "tablet_expanded": 72,
+        "mobile": 54
+      },
+      "css_var_nav_h": { "name": "--registrar-nav-h", "value": "72px" },
+      "max_width_px": 1480,
+      "padding_inline": {
+        "wide_1600": { "left_px": 20, "right_px": 4 },
+        "desktop_1440": { "left_px": 20, "right_px": 12 },
+        "tablet_1024": { "left_px": 20, "right_px": 12 },
+        "mobile_390": { "left_px": 8, "right_px": 8 },
+        "collapsed_desktop": { "left_px": 8, "right_px": 8 }
+      },
+      "grid_columns_1440": "3-column balanced shell (453.36px | 477.27px | 453.38px), gap: 12px",
+      "collapsed_grid_columns": "1fr auto",
+      "nav_links": {
+        "height_px": 36,
+        "padding_px": { "top": 6, "right": 12, "bottom": 6, "left": 12 },
+        "border_radius_px": 6,
+        "font_size_px": 16,
+        "font_weight": 500,
+        "box_to_box_gap_px": 0,
+        "optical_label_gap_px": 24
+      },
+      "utility_actions": {
+        "outer_group_gap_px": 8,
+        "adjacent_pill_gap_px": 4,
+        "pill_height_px": 38,
+        "pill_padding_px": { "top": 6, "right": 12, "bottom": 6, "left": 12 },
+        "icon_button_size_px": 38,
+        "icon_button_padding_px": 10,
+        "text_link_padding_px": { "top": 6, "right": 10, "bottom": 6, "left": 10 },
+        "text_link_icon_gap_px": 6
+      }
+    },
+    "horizontal_gutters": {
+      "utility_class": ".px-section",
+      "provenance": "directly_extracted_css_rule",
+      "mobile_base_px": 16,
+      "md_768_px": 16,
+      "lg_1024_px": 24,
+      "xl_1280_px": 32,
+      "hero_framed_card_gutter_px": {
+        "desktop_1440": 8,
+        "tablet_1024": 8,
+        "mobile_390": 4
+      }
+    }
+  },
+  "section_rhythm": {
+    "master_stack_class": ".gap-section",
+    "provenance": "directly_extracted_css_rule",
+    "base_inter_section_gap_px": {
+      "mobile_base": 48,
+      "tablet_1024": 64,
+      "desktop_1280_plus": 80
+    },
+    "major_chapter_inter_section_gap_px": {
+      "provenance": "measured_bounding_rect_deltas",
+      "mobile_390": 96,
+      "tablet_1024": 96,
+      "desktop_1440": 112,
+      "note": "Major thematic transitions add 32px above the base .gap-section rhythm (80+32=112px on desktop, 64+32=96px on tablet; mobile also inserts 88px spacer/animated transition bands between major sections)."
+    },
+    "hero_top_offset_px": {
+      "desktop_1440": 72,
+      "tablet_1024": 72,
+      "mobile_390": 56
+    },
+    "hero_card_height_px": {
+      "desktop_1440": 720,
+      "tablet_1024": 720,
+      "mobile_390": 656
+    },
+    "bottom_cta_band_height_px": {
+      "desktop_1440": 543.5,
+      "tablet_1024": 543.5,
+      "mobile_390": 719.95
+    }
+  },
+  "intra_section_stacks": {
+    "provenance": "measured_bounding_rect_and_computed_gap",
+    "hero_home": {
+      "stack_gap_px": 40,
+      "h1_to_subtitle_px": 40,
+      "subtitle_to_cta_px": 56,
+      "cta_margin_top_extra_px": 16,
+      "consistent_across_viewports": true
+    },
+    "bottom_cta_band": {
+      "stack_gap_px": 40,
+      "h1_to_subtitle_px": 40,
+      "subtitle_to_button_group_px": 40,
+      "button_group_gap_desktop_px": 4,
+      "button_group_gap_mobile_px": 8
+    },
+    "feature_section_header_tight": {
+      "example": "Region: Earth",
+      "h2_to_subtitle_px": 16,
+      "header_to_visual_px": 0
+    },
+    "feature_section_header_airy": {
+      "example": "Cloudflare powers 45% of the Fortune 500",
+      "h2_to_subtitle_px": 32,
+      "header_to_module_px": 40
+    },
+    "plans_hero": {
+      "h1_to_subtitle_px": 16,
+      "subtitle_to_tablist_px": 40,
+      "tablist_to_pricing_grid_px": 113.69
+    },
+    "subpage_split_hero": {
+      "example": "/developer-platform/",
+      "column_gap_px": 64,
+      "row_gap_px": 40,
+      "copy_stack_gap_px": 24,
+      "cta_button_gap_px": 12
+    }
+  },
+  "grids_and_cards": {
+    "hairline_divided_grids": {
+      "gap_px": 0,
+      "border_width_px": 1,
+      "border_style": "solid",
+      "border_radius_px": 0,
+      "corner_registration_markers": true,
+      "three_col_value_props": {
+        "max_width_px": 1200,
+        "columns": { "desktop_1440": 3, "tablet_1024": 3, "mobile_390": 1 },
+        "card_padding_px": { "desktop_1440": 32, "tablet_1024": 32, "mobile_390": 24 },
+        "icon_to_title_px": 8,
+        "title_to_body_px": 0
+      },
+      "two_col_comparison_split": {
+        "max_width_px": 1200,
+        "columns": { "desktop_1440": 2, "tablet_1024": 2, "mobile_390": 1 },
+        "min_height_px": { "desktop_1440": 500, "mobile_390": 800 },
+        "panel_padding_px": 48
+      },
+      "four_col_home_pricing": {
+        "max_width_px": 1200,
+        "columns": { "desktop_1440": 4, "tablet_1024": 4, "mobile_390": 1 },
+        "cell_padding_px": { "desktop_1440": 32, "tablet_1024": 32, "mobile_390": 24 },
+        "internal_stack_gap_px": 24
+      },
+      "three_col_home_pricing": {
+        "max_width_px": 1200,
+        "columns": { "desktop_1440": 3, "tablet_1024": 3, "mobile_390": 1 },
+        "cell_padding_px": { "desktop_1440": 40, "tablet_1024": 40, "mobile_390": 24 },
+        "internal_stack_gap_px": 24
+      },
+      "two_col_analyst_and_use_cases": {
+        "example": "/developer-platform/",
+        "max_width_px": 1198,
+        "columns_desktop": 2,
+        "odd_last_item_span": "1 / -1",
+        "icon_to_title_px": 12,
+        "title_to_body_px": 8,
+        "body_to_link_px": 19.19
+      }
+    },
+    "bento_and_gapped_card_grids": {
+      "twelve_col_asymmetric_bento": {
+        "example": "Tailored to your team",
+        "max_width_px": 1200,
+        "columns": { "desktop_1440": 12, "tablet_1024": 12, "mobile_390": 1 },
+        "column_gap_px": 8,
+        "row_gap_px": 8,
+        "desktop_row_height_px": 373,
+        "asymmetric_row_pattern": ["span 8 + span 4", "span 4 + span 8"],
+        "card_padding_px": 32,
+        "card_border_radius_px": 4,
+        "card_border_px": 1,
+        "icon_to_title_px": 8,
+        "title_to_body_px": 8
+      },
+      "plans_pricing_cards": {
+        "example": "/plans/",
+        "frame_inner_padding_px": 12,
+        "columns": { "desktop_1440": 4, "mobile_390": 1 },
+        "column_gap_px": 8,
+        "row_gap_px": 8,
+        "card_border_radius_px": 8,
+        "card_inner_padding_px": { "desktop_1440": 20, "mobile_390": 12 },
+        "card_inner_gap_px": { "desktop_1440": 16, "mobile_390": 12 },
+        "title_to_body_px": 4
+      },
+      "nested_quota_micro_cards": {
+        "columns": 2,
+        "column_gap_px": 8,
+        "row_gap_px": 8,
+        "card_padding_px": 16,
+        "card_border_radius_px": 4,
+        "card_border_style": "1px dashed",
+        "title_to_body_px": 4
+      }
+    },
+    "spacious_editorial_grids": {
+      "split_feature_diagram_panel": {
+        "columns": { "desktop_1440": 2, "mobile_390": 1 },
+        "gap_px": 32,
+        "container_padding_px": { "desktop_1440": 40, "mobile_390": 24 },
+        "copy_right_padding_px": 24,
+        "title_to_body_px": 8
+      },
+      "inline_three_col_features": {
+        "example": "/developer-platform/",
+        "max_width_px": 1080,
+        "columns_desktop": 3,
+        "column_gap_px": 64,
+        "row_gap_px": 48,
+        "icon_to_title_px": 16,
+        "title_to_body_px": 8
+      },
+      "testimonial_split": {
+        "columns": { "desktop_1440": 2, "mobile_390": 1 },
+        "column_gap_px": { "desktop_home": 48, "desktop_subpage": 64, "mobile": 16 },
+        "row_gap_px": { "desktop_home": 24, "desktop_subpage": 32, "mobile": 16 },
+        "copy_stack_gap_px": 20
+      },
+      "promo_cta_card_pair": {
+        "example": "/developer-platform/",
+        "columns_desktop": 2,
+        "gap_px": 16,
+        "card_padding_px": { "top": 48, "right": 24, "bottom": 48, "left": 24 },
+        "card_border_radius_px": 16,
+        "internal_gap_px": 24
+      }
+    }
+  },
+  "border_radius": {
+    "provenance": "directly_extracted_css_vars_and_computed",
+    "scale": {
+      "none_architectural_cell": "0px",
+      "xs": { "css_var": "--radius-xs", "rem": "0.125rem", "px": 2 },
+      "sm_bento_card": { "css_var": "--radius-sm", "rem": "0.25rem", "px": 4 },
+      "md_nav_item": { "css_var": "--radius-md", "rem": "0.375rem", "px": 6 },
+      "lg_pricing_card": { "css_var": "--radius-lg", "rem": "0.5rem", "px": 8 },
+      "xl_mobile_cta_slab": { "css_var": "--radius-xl", "rem": "0.75rem", "px": 12 },
+      "2xl_hero_card": { "css_var": "--radius-2xl", "rem": "1rem", "px": 16 },
+      "3xl": { "css_var": "--radius-3xl", "rem": "1.5rem", "px": 24 },
+      "pill": { "value": "9999px", "px": 9999 }
+    }
+  },
+  "ui_primitives": {
+    "buttons": {
+      "hero_primary_desktop": {
+        "height_px": 50,
+        "padding_px": { "top": 12, "right": 24, "bottom": 12, "left": 24 },
+        "border_radius": "9999px",
+        "font_size_px": 16,
+        "line_height_px": 24,
+        "font_weight": 500,
+        "icon_gap_px": 8
+      },
+      "hero_primary_mobile": {
+        "height_px": 66,
+        "width": "100%",
+        "padding_px": { "top": 20, "right": 24, "bottom": 20, "left": 24 },
+        "border_radius": "12px",
+        "font_size_px": 16,
+        "line_height_px": 24,
+        "font_weight": 500,
+        "icon_gap_px": 8
+      },
+      "card_cta_medium": {
+        "height_px": 42,
+        "padding_px": { "top": 8, "right": 16, "bottom": 8, "left": 16 },
+        "border_radius": "9999px",
+        "font_size_px": 16,
+        "line_height_px": 24,
+        "font_weight": 500
+      },
+      "header_utility_compact": {
+        "height_px": 38,
+        "padding_px": { "top": 6, "right": 12, "bottom": 6, "left": 12 },
+        "border_radius": "9999px",
+        "font_size_px": 16,
+        "line_height_px": 24,
+        "font_weight": 500,
+        "icon_gap_px": 8
+      },
+      "filter_pill_chip": {
+        "height_px": 35,
+        "padding_px": { "top": 6, "right": 12, "bottom": 6, "left": 12 },
+        "border_radius": "9999px",
+        "font_size_px": 14,
+        "line_height_px": 21,
+        "font_weight": 500,
+        "icon_gap_px": 6,
+        "adjacent_chip_gap_px": 6
+      },
+      "adjacent_button_gaps_px": {
+        "tight_pill_pair_home": 4,
+        "mobile_stacked_pair": 8,
+        "editorial_subpage_pair": 12
+      }
+    },
+    "tab_bars": {
+      "floating_pill_segmented": {
+        "track_height_px": 50,
+        "track_padding_px": 4,
+        "track_border_radius": "9999px",
+        "tab_height_px": 40,
+        "tab_padding_px": { "top": 10, "right": 14, "bottom": 10, "left": 14 },
+        "tab_border_radius": "9999px",
+        "tab_gap_px": 4,
+        "font_size_px": 16,
+        "mobile_collapsed_trigger": {
+          "height_px": 44,
+          "padding_px": { "top": 6, "right": 20, "bottom": 6, "left": 20 },
+          "gap_px": 12,
+          "font_size_px": 14
+        }
+      },
+      "inline_micro_tabs": {
+        "height_px": 15.28,
+        "padding_px": 0,
+        "gap_px": 16,
+        "font_size_px": 13,
+        "line_height_px": 15.29,
+        "border_radius_px": 4
+      },
+      "customer_logo_tabs_subpage": {
+        "tab_height_px": 76,
+        "tab_padding_px": { "top": 16, "right": 12, "bottom": 16, "left": 12 },
+        "border_radius_px": 0
+      }
+    },
+    "footer": {
+      "max_width_px": 1480,
+      "desktop_height_px": 900,
+      "inner_padding_px": {
+        "desktop_1440": { "top": 32, "right": 32, "bottom": 0, "left": 32 },
+        "tablet_1024": { "top": 32, "right": 24, "bottom": 0, "left": 24 },
+        "mobile_390": { "top": 32, "right": 16, "bottom": 0, "left": 16 }
+      },
+      "nav_grid": {
+        "columns": { "desktop_1440": 4, "tablet_1024": 4, "mobile_390": "1 outer / 2-col category pairs" },
+        "column_width_px": { "desktop_1440": 254, "tablet_1024": 219.5, "mobile_390_subcol": 162 },
+        "column_gap_px": 32,
+        "row_gap_px": 32,
+        "stacked_category_row_gap_desktop_px": 40
+      },
+      "link_rows": {
+        "font_size_px": 16,
+        "line_height_px": 16,
+        "padding_block_px": 8,
+        "rendered_row_height_px": 32,
+        "box_gap_px": 0,
+        "optical_baseline_spacing_px": 16
+      },
+      "theme_switcher": {
+        "button_size_px": { "desktop_1024_plus": 32, "mobile": 28 },
+        "icon_size_px": { "desktop_1024_plus": 16, "mobile": 14 },
+        "gap_px": 2,
+        "offset_below_wordmark_px": 16
+      },
+      "bottom_bar": {
+        "padding_bottom_px": 16,
+        "margin_top_px": 16,
+        "desktop_gap_px": 32,
+        "mobile_gap_px": 12,
+        "legal_links_row_gap_px": 8
+      }
+    }
+  },
+  "typography_optical_spacing": {
+    "provenance": "directly_extracted_css_vars_and_computed",
+    "font_families": {
+      "rendered_display_and_body": "\"STK Bureau Sans\", sans-serif",
+      "css_var_font_sans": "\"FT Kunst Grotesk\", sans-serif",
+      "css_var_font_mono": "\"Apercu Mono Pro\", monospace"
+    },
+    "roles": {
+      "h1_display": {
+        "desktop_md_plus": { "font_size_px": 56, "font_size_rem": "3.5rem", "line_height_px": 55.44, "line_height_ratio": 0.99, "letter_spacing_em": "-0.025em", "letter_spacing_px": -1.4, "font_weight": 500, "max_width_px": 1080 },
+        "mobile": { "font_size_px": 40, "font_size_rem": "2.5rem", "line_height_px": 39.6, "line_height_ratio": 0.99, "letter_spacing_em": "-0.025em", "letter_spacing_px": -1.0, "font_weight": 600, "max_width_px": 1080 }
+      },
+      "h2_display": {
+        "desktop_md_plus": { "font_size_px": 56, "font_size_rem": "3.5rem", "line_height_px": 56, "line_height_ratio": 1.0, "letter_spacing_em": "-0.025em", "letter_spacing_px": -1.4, "font_weight": 500, "max_width_px": 1080 },
+        "mobile": { "font_size_px": 32, "font_size_rem": "2rem", "line_height_px": 32, "line_height_ratio": 1.0, "letter_spacing_em": "-0.025em", "letter_spacing_px": -0.8, "font_weight": 500 }
+      },
+      "h2_section": {
+        "desktop_md_plus": { "font_size_px": 48, "font_size_rem": "3rem", "line_height_px": 48, "line_height_ratio": 1.0, "letter_spacing_em": "-0.025em", "letter_spacing_px": -1.2, "font_weight": 500 },
+        "mobile": { "font_size_px": 32, "font_size_rem": "2rem", "line_height_px": 32, "line_height_ratio": 1.0, "letter_spacing_em": "-0.025em", "letter_spacing_px": -0.8, "font_weight": 500 }
+      },
+      "h3_quote_large": {
+        "desktop_md_plus": { "font_size_px": 32, "font_size_rem": "2rem", "line_height_px": 32, "line_height_ratio": 1.0, "letter_spacing_em": "-0.025em", "letter_spacing_px": -0.8, "font_weight": 500 },
+        "mobile": { "font_size_px": 20.8, "font_size_rem": "1.3rem", "line_height_px": 24.96, "line_height_ratio": 1.2, "letter_spacing_em": "-0.025em", "letter_spacing_px": -0.52, "font_weight": 500 }
+      },
+      "h3_card_title": {
+        "all_viewports": { "font_size_px": 18, "font_size_rem": "1.125rem", "line_height_px": 21.6, "line_height_ratio": 1.2, "letter_spacing_em": "-0.025em", "letter_spacing_px": -0.45, "font_weight": 500 }
+      },
+      "h4_metric_price": {
+        "all_viewports": { "font_size_px": 32, "font_size_rem": "2rem", "line_height_px": 32, "line_height_ratio": 1.0, "letter_spacing_em": "-0.025em", "letter_spacing_px": -0.8, "font_weight": 500 }
+      },
+      "lead_subtitle": {
+        "desktop_md_plus": { "font_size_px": 19.2, "font_size_rem": "1.2rem", "line_height_px": 23.04, "line_height_ratio": 1.2, "letter_spacing_em": "-0.025em", "letter_spacing_px": -0.48, "font_weight": 400, "max_width_px": 700 },
+        "mobile": { "font_size_px": 20.8, "font_size_rem": "1.3rem", "line_height_px": 24.96, "line_height_ratio": 1.2, "letter_spacing_em": "-0.025em", "letter_spacing_px": -0.52, "font_weight": 400 }
+      },
+      "body_marketing_p": {
+        "all_viewports": { "font_size_px": 16, "font_size_rem": "1rem", "line_height_px": 19.2, "line_height_ratio": 1.2, "letter_spacing_em": "-0.0025em", "letter_spacing_px": -0.04, "font_weight": 400, "max_width_px": 672 }
+      },
+      "body_root_default": {
+        "all_viewports": { "font_size_px": 16, "font_size_rem": "1rem", "line_height_px": 24, "line_height_ratio": 1.5, "letter_spacing": "normal", "font_weight": 400 }
+      },
+      "caption_small": {
+        "all_viewports": { "font_size_px": 14, "font_size_rem": "0.875rem", "line_height_px": 16.1, "line_height_ratio": 1.15, "letter_spacing_em": "-0.01em", "letter_spacing_px": -0.14, "font_weight": 400 }
+      },
+      "micro_ui_sm": {
+        "all_viewports": { "css_var": "--text-sm", "font_size_px": 13, "line_height_px": 15.29, "line_height_ratio": 1.176 }
+      },
+      "micro_ui_xs": {
+        "all_viewports": { "css_var": "--text-xs", "font_size_px": 12, "line_height_px": 16, "line_height_ratio": 1.333 }
+      },
+      "code_inline": {
+        "all_viewports": { "font_size_em": "0.85em", "line_height_ratio": 1.3, "letter_spacing": "0", "font_weight": 500 }
+      }
+    }
+  },
+  "responsive_collapse_matrix": {
+    "header_height_px": { "desktop_1440": 72, "tablet_1024": 72, "mobile_390": 54 },
+    "header_padding_inline_px": { "desktop_1440": "20 / 12", "tablet_1024": "20 / 12", "mobile_390": "8 / 8" },
+    "section_horizontal_gutter_px": { "desktop_1440": 32, "tablet_1024": 24, "mobile_390": 16 },
+    "section_vertical_gap_px": { "desktop_1440": 80, "tablet_1024": 64, "mobile_390": 48 },
+    "chapter_vertical_gap_px": { "desktop_1440": 112, "tablet_1024": 96, "mobile_390": 96 },
+    "h1_size_px": { "desktop_1440": 56, "tablet_1024": 56, "mobile_390": 40 },
+    "h2_section_size_px": { "desktop_1440": 48, "tablet_1024": 48, "mobile_390": 32 },
+    "hero_cta_height_px": { "desktop_1440": 50, "tablet_1024": 50, "mobile_390": 66 },
+    "hero_cta_radius_px": { "desktop_1440": 9999, "tablet_1024": 9999, "mobile_390": 12 },
+    "value_prop_grid_cols": { "desktop_1440": 3, "tablet_1024": 3, "mobile_390": 1 },
+    "value_prop_card_pad_px": { "desktop_1440": 32, "tablet_1024": 32, "mobile_390": 24 },
+    "bento_grid_cols": { "desktop_1440": 12, "tablet_1024": 12, "mobile_390": 1 },
+    "bento_row_height_px": { "desktop_1440": 373, "tablet_1024": 373, "mobile_390": "auto (219-226px)" },
+    "pricing_cards_cols": { "desktop_1440": 4, "tablet_1024": 4, "mobile_390": 1 },
+    "pricing_card_pad_px": { "desktop_1440": 20, "tablet_1024": 20, "mobile_390": 12 },
+    "split_panel_pad_px": { "desktop_1440": 40, "tablet_1024": 40, "mobile_390": 24 },
+    "footer_nav_cols": { "desktop_1440": 4, "tablet_1024": 4, "mobile_390": "2-col paired subgrids" }
+  }
+}
